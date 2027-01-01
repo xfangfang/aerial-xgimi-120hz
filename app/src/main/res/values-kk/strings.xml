@@ -68,6 +68,9 @@
     <string name="xgimi_default_home_manual_title">Aerial бастапқы экранын орнату</string>
     <string name="xgimi_default_home_manual_message">Жүйе бастапқы экранды таңдауды ұсынбады. Компьютерде ADB арқылы мына пәрменді орындаңыз:\n\n%1$s</string>
     <string name="xgimi_open_home_settings">Home параметрлерін ашу</string>
+    <string name="xgimi_first_home_title">Aerial бастапқы экран болсын ба?</string>
+    <string name="xgimi_first_home_message">Aerial проектордың бастапқы экраны ретінде қолданылсын ба? Сонда Home түймесі, қосу және ояту Aerial экранын ашады.</string>
+    <string name="xgimi_home_later">Қазір емес</string>
     <string name="menu_info">Қолданба туралы</string>
     <string name="menu_uninstall">Жою</string>
     <string name="move_hint">Жылжыту үшін көрсеткілерді пайдаланыңыз · аяқталғанда OK басыңыз</string>

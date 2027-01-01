@@ -74,6 +74,9 @@
     <string name="xgimi_default_home_manual_title">Set Aerial as default home</string>
     <string name="xgimi_default_home_manual_message">The system did not provide a default-home prompt. Run this command from a computer with ADB:\n\n%1$s</string>
     <string name="xgimi_open_home_settings">Open Home settings</string>
+    <string name="xgimi_first_home_title">Make Aerial the default home?</string>
+    <string name="xgimi_first_home_message">Use Aerial as the projector\'s Home screen? The Home key, power-on and wake will then open Aerial.</string>
+    <string name="xgimi_home_later">Not now</string>
     <string name="menu_info">App Info</string>
     <string name="menu_uninstall">Uninstall</string>
     <string name="move_hint">Use the arrows to move · Press OK when done</string>

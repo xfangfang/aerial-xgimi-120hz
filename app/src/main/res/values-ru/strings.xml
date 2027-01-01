@@ -68,6 +68,9 @@
     <string name="xgimi_default_home_manual_title">Сделать Aerial домашним экраном</string>
     <string name="xgimi_default_home_manual_message">Система не предложила выбор домашнего экрана. Выполните эту команду с компьютера через ADB:\n\n%1$s</string>
     <string name="xgimi_open_home_settings">Открыть настройки Home</string>
+    <string name="xgimi_first_home_title">Сделать Aerial домашним экраном?</string>
+    <string name="xgimi_first_home_message">Использовать Aerial как домашний экран проектора? Тогда кнопка Home, включение и пробуждение будут открывать Aerial.</string>
+    <string name="xgimi_home_later">Не сейчас</string>
     <string name="menu_info">О приложении</string>
     <string name="menu_uninstall">Удалить</string>
     <string name="move_hint">Стрелками перемещайте · по завершении нажмите OK</string>

@@ -42,6 +42,7 @@ import app.orchard.tv.ui.home.TileFaces
 import app.orchard.tv.ui.theme.Glyph
 import app.orchard.tv.ui.theme.canvasDensity
 import app.orchard.tv.wallpaper.Wallpapers
+import app.orchard.tv.xgimi.XgimiFork
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
 import kotlinx.coroutines.delay
@@ -256,6 +257,9 @@ class HomeViewModel(app: Application) : AndroidViewModel(app) {
      * few seconds in, when Home Guard would have bound if it were on.
      */
     private fun offerSetupOnce() {
+        // The fork replaces this upstream guard/setup hint with its own first-launch default-home
+        // prompt (XgimiStartupPrompts), and Home Guard is disabled here.
+        if (XgimiFork.HOME_GUARD_DISABLED) return
         val prefs = context.getSharedPreferences("settings", android.content.Context.MODE_PRIVATE)
         if (prefs.getBoolean("setup_offered", false)) return
         viewModelScope.launch {
@@ -757,4 +761,3 @@ class HomeViewModel(app: Application) : AndroidViewModel(app) {
         if (AppCatalog.layout === layoutOps) AppCatalog.layout = null
     }
 }
-

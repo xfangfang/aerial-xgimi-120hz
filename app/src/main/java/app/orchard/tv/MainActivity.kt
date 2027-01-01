@@ -95,6 +95,7 @@ import app.orchard.tv.wallpaper.ScreensaverMode
 import app.orchard.tv.xgimi.XgimiBlackBox
 import app.orchard.tv.xgimi.XgimiRefreshApps
 import app.orchard.tv.xgimi.XgimiSupport
+import app.orchard.tv.xgimi.XgimiStartupPrompts
 import app.orchard.tv.system.SystemScreensaver
 import app.orchard.tv.system.WhaleyBoot
 import app.orchard.tv.system.WhaleyCecSwitch
@@ -1281,6 +1282,7 @@ class MainActivity : ComponentActivity() {
             }, FALLBACK_FOCUS_MS)
         }
         GuardSetup.rebindForJmgoKeys(this)
+        XgimiStartupPrompts.onHomeShown(this)
         if (HisenseSources.switchesThroughTransition(this)) {
             idleHandler.removeCallbacks(releaseInput)
             idleHandler.postDelayed(releaseInput, 150)

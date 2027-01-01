@@ -74,6 +74,9 @@
     <string name="xgimi_default_home_manual_title">设置 Aerial 为默认桌面</string>
     <string name="xgimi_default_home_manual_message">系统没有提供可用的默认桌面授权弹窗。请在电脑上通过 ADB 执行以下命令：\n\n%1$s</string>
     <string name="xgimi_open_home_settings">打开默认桌面设置</string>
+    <string name="xgimi_first_home_title">将 Aerial 设为默认桌面？</string>
+    <string name="xgimi_first_home_message">是否将 Aerial 设为投影的默认桌面？设置后，按主页键、开机和待机返回都会进入 Aerial。</string>
+    <string name="xgimi_home_later">暂不设置</string>
     <string name="menu_uninstall">卸载</string>
     <string name="move_hint">用方向键移动 · 按确定键完成</string>
     <string name="move_hint_touch">用方向键移动，或点一下要放的位置 · 按确定键或点这个 App 完成</string>

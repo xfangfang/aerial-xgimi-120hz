@@ -71,6 +71,10 @@
     <string name="xgimi_first_home_title">Сделать Aerial домашним экраном?</string>
     <string name="xgimi_first_home_message">Использовать Aerial как домашний экран проектора? Тогда кнопка Home, включение и пробуждение будут открывать Aerial.</string>
     <string name="xgimi_home_later">Не сейчас</string>
+    <string name="xgimi_unsupported_title">Режим 120 Гц недоступен</string>
+    <string name="xgimi_unsupported_not_xgimi">Это устройство не проектор XGIMI, поэтому режим XGIMI 120 Гц недоступен. Пункт 120 Гц в меню долгого нажатия скрыт; Aerial по-прежнему работает.</string>
+    <string name="xgimi_unsupported_no_120hz">На этом устройстве нет режима дисплея 120 Гц, поэтому запуск с высокой частотой недоступен. Пункт 120 Гц в меню долгого нажатия скрыт; Aerial по-прежнему работает.</string>
+    <string name="xgimi_unsupported_both">Это устройство не проектор XGIMI и не поддерживает режим дисплея 120 Гц. Пункт 120 Гц в меню долгого нажатия скрыт; Aerial по-прежнему работает.</string>
     <string name="menu_info">О приложении</string>
     <string name="menu_uninstall">Удалить</string>
     <string name="move_hint">Стрелками перемещайте · по завершении нажмите OK</string>

@@ -77,6 +77,10 @@
     <string name="xgimi_first_home_title">将 Aerial 设为默认桌面？</string>
     <string name="xgimi_first_home_message">是否将 Aerial 设为投影的默认桌面？设置后，按主页键、开机和待机返回都会进入 Aerial。</string>
     <string name="xgimi_home_later">暂不设置</string>
+    <string name="xgimi_unsupported_title">此设备不支持 120HZ 高刷</string>
+    <string name="xgimi_unsupported_not_xgimi">当前设备不是极米投影，无法使用极米 120HZ 高刷功能。长按菜单中的 120HZ 高刷选项已隐藏，Aerial 仍可正常使用。</string>
+    <string name="xgimi_unsupported_no_120hz">当前设备没有可用的 120Hz 显示模式，无法使用高刷启动功能。长按菜单中的 120HZ 高刷选项已隐藏，Aerial 仍可正常使用。</string>
+    <string name="xgimi_unsupported_both">当前设备不是极米投影，也没有可用的 120Hz 显示模式。长按菜单中的 120HZ 高刷选项已隐藏，Aerial 仍可正常使用。</string>
     <string name="menu_uninstall">卸载</string>
     <string name="move_hint">用方向键移动 · 按确定键完成</string>
     <string name="move_hint_touch">用方向键移动，或点一下要放的位置 · 按确定键或点这个 App 完成</string>

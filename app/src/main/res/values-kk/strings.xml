@@ -71,6 +71,10 @@
     <string name="xgimi_first_home_title">Aerial бастапқы экран болсын ба?</string>
     <string name="xgimi_first_home_message">Aerial проектордың бастапқы экраны ретінде қолданылсын ба? Сонда Home түймесі, қосу және ояту Aerial экранын ашады.</string>
     <string name="xgimi_home_later">Қазір емес</string>
+    <string name="xgimi_unsupported_title">120 Гц режимі қолжетімсіз</string>
+    <string name="xgimi_unsupported_not_xgimi">Бұл құрылғы XGIMI проекторы емес, сондықтан XGIMI 120 Гц режимі қолжетімсіз. Ұзақ басып тұрғандағы мәзірдегі 120 Гц тармағы жасырылған; Aerial әдеттегідей жұмыс істейді.</string>
+    <string name="xgimi_unsupported_no_120hz">Бұл құрылғыда 120 Гц дисплей режимі жоқ, сондықтан жоғары жиілікпен іске қосу қолжетімсіз. Ұзақ басып тұрғандағы мәзірдегі 120 Гц тармағы жасырылған; Aerial әдеттегідей жұмыс істейді.</string>
+    <string name="xgimi_unsupported_both">Бұл құрылғы XGIMI проекторы емес және 120 Гц дисплей режимін қолдамайды. Ұзақ басып тұрғандағы мәзірдегі 120 Гц тармағы жасырылған; Aerial әдеттегідей жұмыс істейді.</string>
     <string name="menu_info">Қолданба туралы</string>
     <string name="menu_uninstall">Жою</string>
     <string name="move_hint">Жылжыту үшін көрсеткілерді пайдаланыңыз · аяқталғанда OK басыңыз</string>

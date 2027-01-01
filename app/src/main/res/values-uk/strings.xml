@@ -57,7 +57,7 @@
     <string name="menu_reset_icon">Повернути значок за замовчуванням</string>
     <string name="xgimi_120hz">Висока частота 120 Гц</string>
     <string name="xgimi_120hz_notice_title">Про режим високої частоти 120 Гц</string>
-    <string name="xgimi_120hz_notice_message">У звичайному режимі та режимі 120 Гц використовуються окремі дані застосунків — налаштування й дані для входу не спільні. Під час першого відкриття застосунку в режимі 120 Гц він може виглядати як щойно встановлений і попросити увійти знову. Після повернення до звичайного режиму використовуються попередні дані. Налаштування режиму 120 Гц буде втрачено після видалення Aerial.</string>
+    <string name="xgimi_120hz_notice_message">У звичайному режимі та режимі 120 Гц використовуються окремі дані застосунків — налаштування й дані для входу не спільні. Під час першого відкриття застосунку в режимі 120 Гц він може виглядати як щойно встановлений і попросити увійти знову. Після повернення до звичайного режиму використовуються попередні дані.\nНалаштування режиму 120 Гц можуть бути втрачені після видалення Aerial.</string>
     <string name="xgimi_blackbox_adding">Вхід у режим високої частоти 120 Гц: %1$s…</string>
     <string name="xgimi_blackbox_not_ready">Режим високої частоти 120 Гц ще не готовий. Спробуйте трохи пізніше.</string>
     <string name="xgimi_blackbox_not_ready_reason">Режим високої частоти 120 Гц не готовий: %1$s</string>
@@ -69,9 +69,9 @@
     <string name="xgimi_default_home_on_hint">Aerial зараз використовується як домашній екран проєктора. Вимкніть його та виберіть інший лаунчер у системному вікні.</string>
     <string name="xgimi_set_default_home">Зробити домашнім</string>
     <string name="xgimi_disable_default_home">Вимкнути домашній екран</string>
-    <string name="xgimi_disable_default_home_manual_message">Система не надала вибір домашнього екрана. Виконайте цю команду з комп\'ютера через ADB, щоб Aerial більше не був домашнім екраном:\n\n%1$s</string>
+    <string name="xgimi_disable_default_home_manual_message">Система не надала вибір домашнього екрана. Виконайте цю команду з комп\'ютера через ADB, щоб Aerial більше не був домашнім екраном:\n%1$s</string>
     <string name="xgimi_default_home_manual_title">Зробити Aerial домашнім екраном</string>
-    <string name="xgimi_default_home_manual_message">Система не запропонувала вибір домашнього екрана. Виконайте цю команду з комп\'ютера через ADB:\n\n%1$s</string>
+    <string name="xgimi_default_home_manual_message">Система не запропонувала вибір домашнього екрана. Виконайте цю команду з комп\'ютера через ADB:\n%1$s</string>
     <string name="xgimi_open_home_settings">Відкрити налаштування Home</string>
     <string name="xgimi_first_home_title">Зробити Aerial домашнім екраном?</string>
     <string name="xgimi_first_home_message">Використовувати Aerial як домашній екран проєктора? Тоді кнопка Home, увімкнення та пробудження відкриватимуть Aerial.</string>

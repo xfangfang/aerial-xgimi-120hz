@@ -63,7 +63,7 @@
     <string name="menu_reset_icon">恢复默认图标</string>
     <string name="xgimi_120hz">120HZ高刷</string>
     <string name="xgimi_120hz_notice_title">120HZ高刷模式说明</string>
-    <string name="xgimi_120hz_notice_message">普通模式与 120HZ 高刷模式使用独立的应用数据，配置和登录状态不共享。首次在高刷模式下打开应用时，会像新安装一样，可能需要重新登录；切回普通模式则使用普通模式原有的数据。120HZ 高刷模式下的配置会随 Aerial 卸载而丢失。</string>
+    <string name="xgimi_120hz_notice_message">普通模式与 120HZ 高刷模式使用独立的应用数据，配置和登录状态不共享。首次在高刷模式下打开应用时，会像新安装一样，可能需要重新登录；切回普通模式则使用普通模式原有的数据。\n120HZ 高刷模式下的配置可能会随 Aerial 卸载而消失。</string>
     <string name="xgimi_blackbox_adding">正在进入 120HZ 高刷模式：%1$s…</string>
     <string name="xgimi_blackbox_not_ready">120HZ 高刷模式尚未就绪，请稍后再试。</string>
     <string name="xgimi_blackbox_not_ready_reason">120HZ 高刷模式尚未就绪：%1$s</string>
@@ -75,9 +75,9 @@
     <string name="xgimi_default_home_on_hint">Aerial 正在作为默认桌面。点击“关闭默认桌面”，在系统页面选择其他桌面即可切换。</string>
     <string name="xgimi_set_default_home">设为默认桌面</string>
     <string name="xgimi_disable_default_home">关闭默认桌面</string>
-    <string name="xgimi_disable_default_home_manual_message">系统没有提供默认桌面选择页。请在电脑上通过 ADB 执行以下命令，让 Aerial 不再作为默认桌面：\n\n%1$s</string>
+    <string name="xgimi_disable_default_home_manual_message">系统没有提供默认桌面选择页。请在电脑上通过 ADB 执行以下命令，让 Aerial 不再作为默认桌面：\n%1$s</string>
     <string name="xgimi_default_home_manual_title">设置 Aerial 为默认桌面</string>
-    <string name="xgimi_default_home_manual_message">系统没有提供可用的默认桌面授权弹窗。请在电脑上通过 ADB 执行以下命令：\n\n%1$s</string>
+    <string name="xgimi_default_home_manual_message">系统没有提供可用的默认桌面授权弹窗。请在电脑上通过 ADB 执行以下命令：\n%1$s</string>
     <string name="xgimi_open_home_settings">打开默认桌面设置</string>
     <string name="xgimi_first_home_title">将 Aerial 设为默认桌面？</string>
     <string name="xgimi_first_home_message">是否将 Aerial 设为投影的默认桌面？设置后，按主页键、开机和待机返回都会进入 Aerial。</string>

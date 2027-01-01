@@ -69,6 +69,7 @@ import app.orchard.tv.ui.components.Pressable
 import app.orchard.tv.ui.components.consumeTaps
 import app.orchard.tv.ui.components.dismissOnTap
 import app.orchard.tv.xgimi.XgimiRefreshApps
+import app.orchard.tv.xgimi.XgimiRefreshNotice
 import app.orchard.tv.xgimi.XgimiSupport
 import app.orchard.tv.ui.components.liquidGlass
 import app.orchard.tv.settings.AerialSettings
@@ -260,11 +261,15 @@ fun AppMenu(
                                     Glyph.Power,
                                     stringResource(R.string.xgimi_120hz),
                                     {
+                                        // Read the current value at activation time; a D-pad
+                                        // callback must not rely on a value captured before the
+                                        // previous toggle recomposed this row.
                                         XgimiRefreshApps.setEnabled(
                                             context,
                                             shownApp.key,
-                                            !highRefreshEnabled,
+                                            !XgimiRefreshApps.isEnabled(context, shownApp.key),
                                         )
+                                        XgimiRefreshNotice.show(context)
                                     },
                                     trailing = stringResource(if (highRefreshEnabled) R.string.st_on else R.string.st_off),
                                 )

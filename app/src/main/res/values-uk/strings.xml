@@ -56,6 +56,8 @@
     <string name="menu_hide">Приховати з головного екрана</string>
     <string name="menu_reset_icon">Повернути значок за замовчуванням</string>
     <string name="xgimi_120hz">Висока частота 120 Гц</string>
+    <string name="xgimi_120hz_notice_title">Про режим високої частоти 120 Гц</string>
+    <string name="xgimi_120hz_notice_message">Налаштування звичайного режиму та режиму 120 Гц не спільні — налаштовуйте кожен режим окремо. Налаштування режиму 120 Гц буде втрачено після видалення Aerial.</string>
     <string name="xgimi_blackbox_adding">Додавання %1$s до BlackBox…</string>
     <string name="xgimi_blackbox_not_ready">BlackBox ще не готовий. Спробуйте трохи пізніше.</string>
     <string name="xgimi_blackbox_not_ready_reason">BlackBox не готовий: %1$s</string>

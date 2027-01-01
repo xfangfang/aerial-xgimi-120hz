@@ -62,6 +62,8 @@
     <string name="menu_hide">Hide from Home</string>
     <string name="menu_reset_icon">Restore Default Icon</string>
     <string name="xgimi_120hz">120 Hz high refresh</string>
+    <string name="xgimi_120hz_notice_title">About 120 Hz high-refresh mode</string>
+    <string name="xgimi_120hz_notice_message">Settings are not shared between Normal mode and 120 Hz high-refresh mode, so configure each mode separately. Settings made in 120 Hz high-refresh mode are lost when Aerial is uninstalled.</string>
     <string name="xgimi_blackbox_adding">Adding %1$s to BlackBox…</string>
     <string name="xgimi_blackbox_not_ready">BlackBox is not ready yet. Try again shortly.</string>
     <string name="xgimi_blackbox_not_ready_reason">BlackBox is not ready: %1$s</string>

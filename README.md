@@ -29,8 +29,10 @@
 </div>
 
 > **极米 120 Hz fork：** 本仓库的 `xgimi` 分支增加了 `com.xgimi.uirefreshratetest`
-> 包名、按应用的 120HZ 高刷启动（经内嵌 BlackBox Core）、默认桌面设置和极米适配提示。
-> 构建方式、已验证行为和与上游的差异见 [docs/XGIMI-FORK.md](docs/XGIMI-FORK.md)。
+> 包名、按应用的 120HZ 高刷启动（经内嵌 BlackBox Core）、系统默认高刷名单锁定、
+> 默认桌面设置和极米适配提示。适配极米全部支持 120 Hz 刷新率的投影仪，已在极米
+> RS30 Pro 旗舰版实测。构建方式、已验证行为和与上游的差异见
+> [docs/XGIMI-FORK.md](docs/XGIMI-FORK.md)。
 
 ## 功能
 

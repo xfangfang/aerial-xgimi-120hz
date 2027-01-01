@@ -7,6 +7,8 @@
 
 - **包名**：`com.xgimi.uirefreshratetest`，版本 `2.41-xgimi`（versionCode 206）。
   保留已验证过的极米 120 Hz 测试包名。
+- **适配范围**：极米全部支持 120 Hz 刷新率的投影仪。当前真机验证设备为极米
+  RS30 Pro 旗舰版（系统型号 XGIMI TV DOHKO，Android 14，armeabi-v7a）。
 - **长按菜单 120HZ 高刷**：只对真实 App 显示，普通应用默认关闭，按应用持久化；开启后走
   BlackBox，关闭后继续走 Aerial 原有的直启路径。非极米或没有 120 Hz 显示模式的
   设备上不显示此选项。每次切换都会弹出提示：两种模式使用独立的应用数据，配置和登录
@@ -80,7 +82,7 @@ adb install -r app/build/outputs/apk/standard/release/app-standard-release.apk
 - 没有文件权限回调返回 `true`，所以 BlackBox 在缺少“所有文件访问权限”时记录警告并
   继续启动，不弹权限窗。
 
-## 真机验证（2027-01-01，极米 XGIMI TV DOHKO，Android 14，armeabi-v7a）
+## 真机验证（2027-01-01，极米 RS30 Pro 旗舰版，系统型号 XGIMI TV DOHKO，Android 14，armeabi-v7a）
 
 已验证：
 
@@ -117,7 +119,7 @@ adb install -r app/build/outputs/apk/standard/release/app-standard-release.apk
 - 本机是已受支持的极米 120 Hz 设备，所以“不支持设备”的弹窗不会在它上面自然触发；
   文案选择分支由 `XgimiStartupPromptsTest` 单测覆盖，通用 AlertDialog/冷启动提示流程由
   首次默认桌面提示验证。
-- Release 使用调试签名；此 fork 只针对已验证极米设备，不保证其它厂商行为。
+- Release 使用调试签名；此 fork 适配极米全部支持 120 Hz 刷新率的投影仪，不保证其它厂商行为。
 
 ## 已知边界
 

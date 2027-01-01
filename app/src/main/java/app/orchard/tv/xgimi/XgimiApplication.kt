@@ -20,7 +20,8 @@ class XgimiApplication : Application() {
 
     override fun onCreate() {
         super.onCreate()
-        XgimiBlackBox.initialize()
+        // BlackBox starts its :black process with a foreground service. Aerial targets SDK 34,
+        // where that start is refused during Application.onCreate (the app is not foreground
+        // yet); MainActivity calls initialize() from onResume once Home owns the screen.
     }
 }
-

@@ -1231,6 +1231,7 @@ open class MainActivity : ComponentActivity() {
     /** What onResume does once the user is unlocked; also run by a start that was locked before. */
     private fun resumeWork() {
         vm.resumed = true
+        XgimiBlackBox.initialize()
         // Where a screen-on broadcast was missed: the screen's own state.
         vm.screenOff = getSystemService<PowerManager>()?.isInteractive == false
         CecSwitch.register(this)

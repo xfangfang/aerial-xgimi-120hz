@@ -39,7 +39,9 @@ export PATH="$JAVA_HOME/bin:$PATH"
 ```
 
 目标是支持 HOME 的极米设备，使用 `standard` flavor。本机没有 `local/signing.properties`，
-所以本地 Release 使用调试签名；正式分发前应配置自己的签名。
+所以本地 Release 使用调试签名；正式分发前应配置自己的签名。本 fork 的 Release 关闭了
+R8 minify 和资源压缩：开启时 BlackBox 的 `:black` 进程无法启动，关闭后 Release 真机
+验证正常；代价是 APK 体积增大（约 13 MB）。
 
 ```bash
 adb install -r app/build/outputs/apk/standard/release/app-standard-release.apk

@@ -55,6 +55,7 @@
     </string-array>
     <string name="menu_hide">Скрыть с главного экрана</string>
     <string name="menu_reset_icon">Вернуть значок по умолчанию</string>
+    <string name="xgimi_120hz">Высокая частота 120 Гц</string>
     <string name="menu_info">О приложении</string>
     <string name="menu_uninstall">Удалить</string>
     <string name="move_hint">Стрелками перемещайте · по завершении нажмите OK</string>

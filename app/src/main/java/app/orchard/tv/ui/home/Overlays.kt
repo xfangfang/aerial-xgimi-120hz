@@ -68,6 +68,8 @@ import app.orchard.tv.apps.Folder
 import app.orchard.tv.ui.components.Pressable
 import app.orchard.tv.ui.components.consumeTaps
 import app.orchard.tv.ui.components.dismissOnTap
+import app.orchard.tv.xgimi.XgimiRefreshApps
+import app.orchard.tv.xgimi.XgimiSupport
 import app.orchard.tv.ui.components.liquidGlass
 import app.orchard.tv.settings.AerialSettings
 import app.orchard.tv.ui.components.smoothBackground
@@ -170,6 +172,7 @@ fun AppMenu(
     onDismiss: () -> Unit,
 ) {
     val visible = app != null
+    val context = LocalContext.current
     val shownApp = rememberLatest(app) ?: return
     val shownAnchor = rememberLatest(anchor) ?: Rect.Zero
     val first = remember { FocusRequester() }
@@ -181,6 +184,8 @@ fun AppMenu(
     // A look at the disk (and a hash, for an input): once per app, not on each recomposition of the
     // menu as it grows in.
     val customIcon = remember(shownApp.key, CustomIcons.version) { CustomIcons.has(shownApp.key) }
+    val highRefreshSupported = remember { XgimiSupport.isSupportedDevice(context) }
+    val highRefreshEnabled = highRefreshSupported && XgimiRefreshApps.isEnabled(context, shownApp.key)
 
     BackHandler(enabled = visible) { if (page != MenuPage.Main) page = MenuPage.Main else onDismiss() }
     LaunchedEffect(visible, page) {
@@ -248,6 +253,22 @@ fun AppMenu(
                             MenuRow(Glyph.Move, stringResource(R.string.menu_move), { onMove(shownApp.key) }, focusRequester = first)
                             if (inFolder) MenuRow(Glyph.Folder, stringResource(R.string.menu_out_of_folder), { onOutOfFolder(shownApp.key) })
                             MenuRow(Glyph.Folder, stringResource(R.string.menu_to_folder), { page = MenuPage.Folders }, trailing = "›")
+                            if (highRefreshSupported && shownApp.source == null && shownApp.shortcut == null &&
+                                shownApp.key != context.packageName
+                            ) {
+                                MenuRow(
+                                    Glyph.Power,
+                                    stringResource(R.string.xgimi_120hz),
+                                    {
+                                        XgimiRefreshApps.setEnabled(
+                                            context,
+                                            shownApp.key,
+                                            !highRefreshEnabled,
+                                        )
+                                    },
+                                    trailing = stringResource(if (highRefreshEnabled) R.string.st_on else R.string.st_off),
+                                )
+                            }
                             if (shownApp.source != null) {
                                 // A pinned TV input: no app info or uninstall, and "remove" unpins it.
                                 MenuRow(Glyph.Input, stringResource(R.string.menu_source_device), { page = MenuPage.Device }, trailing = "›")

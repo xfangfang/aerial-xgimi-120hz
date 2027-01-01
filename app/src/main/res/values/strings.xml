@@ -61,6 +61,7 @@
     </string-array>
     <string name="menu_hide">Hide from Home</string>
     <string name="menu_reset_icon">Restore Default Icon</string>
+    <string name="xgimi_120hz">120 Hz high refresh</string>
     <string name="menu_info">App Info</string>
     <string name="menu_uninstall">Uninstall</string>
     <string name="move_hint">Use the arrows to move · Press OK when done</string>

@@ -93,6 +93,7 @@ import app.orchard.tv.wallpaper.AerialFormats
 import app.orchard.tv.wallpaper.HdrStills
 import app.orchard.tv.wallpaper.ScreensaverMode
 import app.orchard.tv.xgimi.XgimiBlackBox
+import app.orchard.tv.xgimi.XgimiRefreshApps
 import app.orchard.tv.system.SystemScreensaver
 import app.orchard.tv.system.WhaleyBoot
 import app.orchard.tv.system.WhaleyCecSwitch
@@ -315,6 +316,7 @@ class MainActivity : ComponentActivity() {
         SourceLooks.init(this)
         AppNames.init(this)
         AerialSettings.init(this)
+        XgimiRefreshApps.init(this)
         SystemProbe.noteXgimiFirmware(this)
         Restricted.init(this)
         KidsWatch.start(this)

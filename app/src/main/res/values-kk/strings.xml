@@ -55,6 +55,7 @@
     </string-array>
     <string name="menu_hide">Басты экраннан жасыру</string>
     <string name="menu_reset_icon">Әдепкі белгішені қайтару</string>
+    <string name="xgimi_120hz">120 Гц жоғары жиілік</string>
     <string name="menu_info">Қолданба туралы</string>
     <string name="menu_uninstall">Жою</string>
     <string name="move_hint">Жылжыту үшін көрсеткілерді пайдаланыңыз · аяқталғанда OK басыңыз</string>

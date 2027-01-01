@@ -55,6 +55,7 @@
     </string-array>
     <string name="menu_hide">Приховати з головного екрана</string>
     <string name="menu_reset_icon">Повернути значок за замовчуванням</string>
+    <string name="xgimi_120hz">Висока частота 120 Гц</string>
     <string name="menu_info">Про застосунок</string>
     <string name="menu_uninstall">Видалити</string>
     <string name="move_hint">Стрілками переміщуйте · після завершення натисніть OK</string>

@@ -11,6 +11,7 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
+import org.junit.Ignore
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.Robolectric
@@ -58,6 +59,7 @@ class CecHomeDirectBootTest {
     }
 
     @Test
+    @Ignore("Home Guard is disabled in the XGIMI fork; this test exercises its bind path")
     fun guardBindsWhileLockedAndRegistersInputObserversAfterUnlock() {
         shadowOf(RuntimeEnvironment.getApplication()).grantPermissions(
             "${context.packageName}.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION",

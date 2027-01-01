@@ -14,6 +14,7 @@ import app.orchard.tv.system.DiagLog
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Before
+import org.junit.Ignore
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.Robolectric
@@ -26,6 +27,7 @@ import java.time.Duration
 
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [26])
+@Ignore("Home Guard and its revival path are disabled in the XGIMI fork")
 class RevivalListenerTest {
     private val context: Context = RuntimeEnvironment.getApplication()
     private val user = context.getSystemService(Context.USER_SERVICE) as UserManager

@@ -19,6 +19,7 @@ import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Before
+import org.junit.Ignore
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
@@ -35,6 +36,7 @@ import java.io.File
 import java.time.Duration
 
 @RunWith(RobolectricTestRunner::class)
+@Ignore("Upstream self-updates are disabled in the XGIMI fork")
 @Config(
     sdk = [34],
     shadows = [UpdateSessionTest.UnansweredSession::class, UpdateSessionTest.HostFileProvider::class],

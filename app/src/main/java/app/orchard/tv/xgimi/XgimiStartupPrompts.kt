@@ -25,14 +25,10 @@ object XgimiStartupPrompts {
         if (activeDialog != null) return
         val xgimi = XgimiSupport.isXgimi(activity)
         val highRefresh = XgimiSupport.supports120Hz(activity)
-        if ((!xgimi || !highRefresh) && !unsupportedNoticeShown) {
+        val unsupportedMessage = unsupportedMessage(xgimi, highRefresh)
+        if (unsupportedMessage != null && !unsupportedNoticeShown) {
             unsupportedNoticeShown = true
-            val message = when {
-                !xgimi && !highRefresh -> R.string.xgimi_unsupported_both
-                !xgimi -> R.string.xgimi_unsupported_not_xgimi
-                else -> R.string.xgimi_unsupported_no_120hz
-            }
-            showUnsupportedNotice(activity, message)
+            showUnsupportedNotice(activity, unsupportedMessage)
             return
         }
         offerDefaultHome(activity)
@@ -87,4 +83,11 @@ object XgimiStartupPrompts {
         prefs.edit().putBoolean(KEY_HOME_ASKED, true).apply()
         return !XgimiDefaultHome.isDefaultHome(this)
     }
+}
+
+internal fun unsupportedMessage(xgimi: Boolean, highRefresh: Boolean): Int? = when {
+    xgimi && highRefresh -> null
+    !xgimi && !highRefresh -> R.string.xgimi_unsupported_both
+    !xgimi -> R.string.xgimi_unsupported_not_xgimi
+    else -> R.string.xgimi_unsupported_no_120hz
 }

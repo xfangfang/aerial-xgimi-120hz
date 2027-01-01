@@ -6,6 +6,7 @@ import android.content.Intent
 import android.os.SystemClock
 import app.orchard.tv.MainActivity
 import app.orchard.tv.system.DiagLog
+import app.orchard.tv.xgimi.XgimiFork
 import kotlin.concurrent.thread
 
 /**
@@ -15,6 +16,7 @@ import kotlin.concurrent.thread
  */
 class BootReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
+        if (XgimiFork.HOME_GUARD_DISABLED) return
         // Exported for the boot broadcasts only; anything else could use it to pull Aerial forward.
         val action = intent.action
         if (action != Intent.ACTION_BOOT_COMPLETED && action != Intent.ACTION_LOCKED_BOOT_COMPLETED) return

@@ -22,6 +22,7 @@ import androidx.core.content.getSystemService
 import app.orchard.tv.BuildConfig
 import app.orchard.tv.R
 import app.orchard.tv.guard.HomeGuardService
+import app.orchard.tv.xgimi.XgimiFork
 
 enum class NetKind { Wifi, Ethernet, Offline }
 
@@ -458,13 +459,16 @@ object SystemProbe {
      * Home; Xiaomi's firmware ignores the choice), and notification access, which brings Aerial
      * back after a standby kill.
      */
-    fun guardSettingsIntent(context: Context): Intent? = resolvable(context, Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS))
+    fun guardSettingsIntent(context: Context): Intent? =
+        if (XgimiFork.HOME_GUARD_DISABLED) null
+        else resolvable(context, Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS))
 
     fun homeSettingsIntent(context: Context): Intent? =
         if (BuildConfig.FLAVOR == "standard") resolvable(context, Intent(Settings.ACTION_HOME_SETTINGS)) else null
 
     fun revivalSettingsIntent(context: Context): Intent? =
-        resolvable(context, Intent("android.settings.ACTION_NOTIFICATION_LISTENER_SETTINGS"))
+        if (XgimiFork.HOME_GUARD_DISABLED) null
+        else resolvable(context, Intent("android.settings.ACTION_NOTIFICATION_LISTENER_SETTINGS"))
 
     private fun resolvable(context: Context, intent: Intent): Intent? =
         intent.takeIf { startable(context, it) }?.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)

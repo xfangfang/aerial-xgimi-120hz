@@ -45,6 +45,7 @@ import app.orchard.tv.system.DeviceProfile
 import app.orchard.tv.system.DiagLog
 import app.orchard.tv.system.SystemProbe
 import app.orchard.tv.settings.Restricted
+import app.orchard.tv.xgimi.XgimiFork
 
 /**
  * Keeps Aerial as the home screen on firmwares that will not let a third-party app own HOME
@@ -1131,6 +1132,13 @@ class HomeGuardService : AccessibilityService() {
     }
 
     override fun onServiceConnected() {
+        if (XgimiFork.HOME_GUARD_DISABLED) {
+            // The fork never enables Home Guard; if an older binding survives an update, step out
+            // instead of taking over Home from the projector's own default launcher.
+            disableSelf()
+            stopSelf()
+            return
+        }
         instance = this
         connectedAt = SystemClock.elapsedRealtime()
         unlockPending = !GuardSetup.isUserUnlocked(this)

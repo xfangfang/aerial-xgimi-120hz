@@ -23,6 +23,7 @@ import app.orchard.tv.dream.AerialDream
 import app.orchard.tv.settings.AerialSettings
 import app.orchard.tv.system.DiagLog
 import app.orchard.tv.system.SystemScreensaver
+import app.orchard.tv.xgimi.XgimiFork
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
@@ -611,6 +612,7 @@ object GuardSetup {
     @Volatile private var intentionalRebindUntil = 0L
 
     fun rebindIfStalled(context: Context) {
+        if (XgimiFork.HOME_GUARD_DISABLED) return
         if (HomeGuardService.isRunning) return
         rescanIfMissing(context)
         if (standingOut(context)) { watchScreenOn(context); return }
@@ -969,6 +971,7 @@ object GuardSetup {
     }
 
     fun ensureEnabled(context: Context): Boolean {
+        if (XgimiFork.HOME_GUARD_DISABLED) return false
         ensureAdb(context)
         watchEnabledList(context)
         if (ContextCompat.checkSelfPermission(context, Manifest.permission.WRITE_SECURE_SETTINGS) != PackageManager.PERMISSION_GRANTED) return false

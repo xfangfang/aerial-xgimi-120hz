@@ -163,6 +163,11 @@ object XgimiBlackBox {
 
         override fun isEnableDaemonService(): Boolean = false
 
+        // Aerial already reports the high-refresh launch in its own Toast. BlackBox's built-in
+        // LauncherActivity is a full white splash with the app icon and label; skip it so the
+        // virtual app starts directly instead of flashing that page on every launch.
+        override fun isEnableLauncherActivity(): Boolean = false
+
         override fun isUseVpnNetwork(): Boolean = false
 
         override fun isDisableFlagSecure(): Boolean = false

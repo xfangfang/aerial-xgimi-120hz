@@ -27,7 +27,9 @@
 - **BlackBox Core**：内嵌 `Bcore`、`black-reflection`、`compiler` 源码模块，默认虚拟
   用户为 `0`。第一次高刷启动时自动把应用加入虚拟用户，再通过
   `BlackBoxCore.launchApk` 启动；应用已在虚拟用户中则直接启动。按照当前要求，没有
-  增加“所有文件访问权限”的申请或阻断逻辑。
+  增加“所有文件访问权限”的申请或阻断逻辑。BlackBox 自带的
+  `LauncherActivity` 白底启动页已关闭（`isEnableLauncherActivity() = false`），高刷启动
+  直接进入虚拟应用，不再先显示应用图标页。
 - **桌面守护关闭**：`XgimiFork.HOME_GUARD_DISABLED = true` 时不自动开启或恢复守护、
   不启动守护服务，并隐藏守护/通知监听入口。`BootReceiver` 也不再执行原来的守护式
   抢占启动。
@@ -107,6 +109,9 @@ adb install -r app/build/outputs/apk/standard/release/app-standard-release.apk
 - 开启时 `芒果TV` 经 BlackBox 启动，顶层为
   `com.xgimi.uirefreshratetest/top.niunaijun.blackbox.proxy.ProxyActivity$P0`，
   虚拟应用正常渲染；关闭后再次启动为真实应用自己的 `ChannelHomeActivity`。
+- BlackBox 自带的白底 `LauncherActivity` 启动页已关闭：`芒果TV` 热启动和
+  `网易云音乐` 首次加入虚拟用户后的冷启动，录屏和顶层 Activity 采样中均未出现
+  BlackBox 白底图标页；Aerial 直接进入 `ProxyActivity`，随后应用界面正常显示。
 - BlackBox 的 `:black` 进程运行；设备已启用无障碍服务列表中没有 Aerial 的
   `HomeGuardService`。
 - 默认桌面解析器、首次提示、角色弹窗和 App 菜单均可在遥控器方向键/OK/返回下操作。

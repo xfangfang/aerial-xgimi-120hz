@@ -63,7 +63,7 @@
     <string name="menu_reset_icon">恢复默认图标</string>
     <string name="xgimi_120hz">120HZ高刷</string>
     <string name="xgimi_120hz_notice_title">120HZ高刷模式说明</string>
-    <string name="xgimi_120hz_notice_message">普通模式与 120HZ 高刷模式使用独立的应用数据，配置和登录状态不共享。首次在高刷模式下打开应用时，会像新安装一样，可能需要重新登录；切回普通模式则使用普通模式原有的数据。\n120HZ 高刷模式下的配置可能会随 Aerial 卸载而消失。</string>
+    <string name="xgimi_120hz_notice_message">普通模式与120HZ高刷模式使用独立的应用数据，配置和登录状态不共享。\n120HZ 高刷模式下的配置会随 Aerial 卸载而消失。</string>
     <string name="xgimi_blackbox_adding">正在进入 120HZ 高刷模式：%1$s…</string>
     <string name="xgimi_blackbox_not_ready">120HZ 高刷模式尚未就绪，请稍后再试。</string>
     <string name="xgimi_blackbox_not_ready_reason">120HZ 高刷模式尚未就绪：%1$s</string>

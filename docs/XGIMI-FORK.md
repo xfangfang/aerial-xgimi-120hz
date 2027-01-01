@@ -101,3 +101,5 @@ adb install -r app/build/outputs/apk/standard/release/app-standard-release.apk
 - 极米自定义系统设置没有标准的应用“所有文件访问权限”设置页；本阶段按需求未处理。
   高刷启动不依赖该权限，缺少时 BlackBox 会继续启动。
 - 虚拟应用的首次加入和启动由 BlackBox Core 负责，未实现多用户、应用卸载或虚拟应用更新管理。
+- 若清除 Aerial 应用数据后系统仍保留其 HOME 角色但已重置首选记录，默认桌面入口会直接
+  显示 ADB 手动方案（此时再次请求角色不会生效）；执行该命令即可恢复。

@@ -31,7 +31,12 @@ object XgimiDefaultHome {
         if (isDefaultHome(activity)) return true
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
             val roles = activity.getSystemService(RoleManager::class.java)
-            if (roles != null && roles.isRoleAvailable(RoleManager.ROLE_HOME)) {
+            // Calling createRequestRoleIntent when we already hold HOME can be a no-op on
+            // XGIMI after clearing app data (the role stays but the preferred entry is reset).
+            // That state needs the manual fallback instead of a dialog that cannot change it.
+            if (roles != null && roles.isRoleAvailable(RoleManager.ROLE_HOME) &&
+                !roles.isRoleHeld(RoleManager.ROLE_HOME)
+            ) {
                 val roleRequest = runCatching {
                     roles.createRequestRoleIntent(RoleManager.ROLE_HOME)
                 }.getOrNull()
@@ -65,4 +70,3 @@ object XgimiDefaultHome {
         builder.show()
     }
 }
-

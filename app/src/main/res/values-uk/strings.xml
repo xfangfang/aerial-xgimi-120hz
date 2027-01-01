@@ -56,6 +56,12 @@
     <string name="menu_hide">Приховати з головного екрана</string>
     <string name="menu_reset_icon">Повернути значок за замовчуванням</string>
     <string name="xgimi_120hz">Висока частота 120 Гц</string>
+    <string name="xgimi_blackbox_adding">Додавання %1$s до BlackBox…</string>
+    <string name="xgimi_blackbox_not_ready">BlackBox ще не готовий. Спробуйте трохи пізніше.</string>
+    <string name="xgimi_blackbox_not_ready_reason">BlackBox не готовий: %1$s</string>
+    <string name="xgimi_blackbox_install_failed">Не вдалося додати %1$s до BlackBox.</string>
+    <string name="xgimi_blackbox_install_failed_reason">Не вдалося додати %1$s до BlackBox: %2$s</string>
+    <string name="xgimi_blackbox_launch_failed">Не вдалося запустити %1$s через BlackBox.</string>
     <string name="menu_info">Про застосунок</string>
     <string name="menu_uninstall">Видалити</string>
     <string name="move_hint">Стрілками переміщуйте · після завершення натисніть OK</string>

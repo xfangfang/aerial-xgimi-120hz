@@ -94,6 +94,7 @@ import app.orchard.tv.wallpaper.HdrStills
 import app.orchard.tv.wallpaper.ScreensaverMode
 import app.orchard.tv.xgimi.XgimiBlackBox
 import app.orchard.tv.xgimi.XgimiRefreshApps
+import app.orchard.tv.xgimi.XgimiSupport
 import app.orchard.tv.system.SystemScreensaver
 import app.orchard.tv.system.WhaleyBoot
 import app.orchard.tv.system.WhaleyCecSwitch
@@ -126,6 +127,7 @@ import kotlinx.coroutines.withTimeoutOrNull
 class MainActivity : ComponentActivity() {
 
     private val vm by viewModels<HomeViewModel>()
+    private var highRefreshLaunchBusy = false
 
     private val packageReceiver = object : BroadcastReceiver() {
         override fun onReceive(context: Context, intent: Intent) = vm.reload()
@@ -1343,6 +1345,14 @@ class MainActivity : ComponentActivity() {
             return
         }
         openedAppSinceHome = true
+        if (app.source == null && app.shortcut == null && app.folder == null &&
+            app.packageName != packageName &&
+            XgimiSupport.isSupportedDevice(this) &&
+            XgimiRefreshApps.isEnabled(this, app.key)
+        ) {
+            launchThroughBlackBox(app)
+            return
+        }
         SystemProbe.settingsTileIntent(this, app.packageName)?.let {
             open(it)
             return
@@ -1418,6 +1428,54 @@ class MainActivity : ComponentActivity() {
         packageManager.queryIntentActivities(Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME), 0)
             .any { it.activityInfo.packageName == pkg }
     }.getOrDefault(false)
+
+    /**
+     * High-refresh tiles intentionally bypass Aerial's vendor-specific direct-launch routes:
+     * the selected app must start inside BlackBox so the host package's policy applies to it.
+     */
+    private fun launchThroughBlackBox(app: AppEntry) {
+        if (highRefreshLaunchBusy) return
+        highRefreshLaunchBusy = true
+        lifecycleScope.launch {
+            try {
+                val result = XgimiBlackBox.launchApp(app.packageName) {
+                    Toast.makeText(
+                        this@MainActivity,
+                        getString(R.string.xgimi_blackbox_adding, app.label),
+                        Toast.LENGTH_SHORT,
+                    ).show()
+                }
+                when (result) {
+                    XgimiBlackBox.LaunchResult.Launched -> Unit
+                    is XgimiBlackBox.LaunchResult.NotReady -> Toast.makeText(
+                        this@MainActivity,
+                        getString(
+                            if (result.reason.isNullOrBlank()) R.string.xgimi_blackbox_not_ready
+                            else R.string.xgimi_blackbox_not_ready_reason,
+                            result.reason,
+                        ),
+                        Toast.LENGTH_LONG,
+                    ).show()
+                    is XgimiBlackBox.LaunchResult.InstallFailed -> Toast.makeText(
+                        this@MainActivity,
+                        if (result.reason.isNullOrBlank()) {
+                            getString(R.string.xgimi_blackbox_install_failed, app.label)
+                        } else {
+                            getString(R.string.xgimi_blackbox_install_failed_reason, app.label, result.reason)
+                        },
+                        Toast.LENGTH_LONG,
+                    ).show()
+                    XgimiBlackBox.LaunchResult.LaunchFailed -> Toast.makeText(
+                        this@MainActivity,
+                        getString(R.string.xgimi_blackbox_launch_failed, app.label),
+                        Toast.LENGTH_LONG,
+                    ).show()
+                }
+            } finally {
+                highRefreshLaunchBusy = false
+            }
+        }
+    }
 
     private fun startStockLauncher(app: AppEntry): Boolean {
         if (openHomeBehind(app)) return true

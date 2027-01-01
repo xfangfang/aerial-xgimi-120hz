@@ -62,6 +62,12 @@
     <string name="menu_hide">Hide from Home</string>
     <string name="menu_reset_icon">Restore Default Icon</string>
     <string name="xgimi_120hz">120 Hz high refresh</string>
+    <string name="xgimi_blackbox_adding">Adding %1$s to BlackBox…</string>
+    <string name="xgimi_blackbox_not_ready">BlackBox is not ready yet. Try again shortly.</string>
+    <string name="xgimi_blackbox_not_ready_reason">BlackBox is not ready: %1$s</string>
+    <string name="xgimi_blackbox_install_failed">Could not add %1$s to BlackBox.</string>
+    <string name="xgimi_blackbox_install_failed_reason">Could not add %1$s to BlackBox: %2$s</string>
+    <string name="xgimi_blackbox_launch_failed">Could not start %1$s through BlackBox.</string>
     <string name="menu_info">App Info</string>
     <string name="menu_uninstall">Uninstall</string>
     <string name="move_hint">Use the arrows to move · Press OK when done</string>

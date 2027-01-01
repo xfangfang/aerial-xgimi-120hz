@@ -56,6 +56,12 @@
     <string name="menu_hide">Басты экраннан жасыру</string>
     <string name="menu_reset_icon">Әдепкі белгішені қайтару</string>
     <string name="xgimi_120hz">120 Гц жоғары жиілік</string>
+    <string name="xgimi_blackbox_adding">%1$s BlackBox жүйесіне қосылуда…</string>
+    <string name="xgimi_blackbox_not_ready">BlackBox әлі дайын емес. Сәл кейінірек қайталаңыз.</string>
+    <string name="xgimi_blackbox_not_ready_reason">BlackBox дайын емес: %1$s</string>
+    <string name="xgimi_blackbox_install_failed">%1$s BlackBox жүйесіне қосылмады.</string>
+    <string name="xgimi_blackbox_install_failed_reason">%1$s BlackBox жүйесіне қосылмады: %2$s</string>
+    <string name="xgimi_blackbox_launch_failed">%1$s BlackBox арқылы іске қосылмады.</string>
     <string name="menu_info">Қолданба туралы</string>
     <string name="menu_uninstall">Жою</string>
     <string name="move_hint">Жылжыту үшін көрсеткілерді пайдаланыңыз · аяқталғанда OK басыңыз</string>

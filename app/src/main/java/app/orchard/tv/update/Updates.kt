@@ -22,6 +22,7 @@ import androidx.compose.runtime.setValue
 import androidx.core.content.FileProvider
 import androidx.core.content.edit
 import app.orchard.tv.BuildConfig
+import app.orchard.tv.xgimi.XgimiFork
 import app.orchard.tv.guard.GuardSetup
 import app.orchard.tv.system.DiagLog
 import app.orchard.tv.system.HomeStatus
@@ -89,6 +90,10 @@ object Updates {
     fun init(context: Context) {
         if (started) return
         started = true
+        if (XgimiFork.UPSTREAM_UPDATES_DISABLED) {
+            Log.i(TAG, "upstream update checks are disabled in the XGIMI fork")
+            return
+        }
         appContext = context.applicationContext
         prefs = context.applicationContext.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
         available = prefs.getString("latest", null)?.takeIf { newer(it, current) }

@@ -82,6 +82,7 @@ import app.orchard.tv.settings.ClockHours
 import app.orchard.tv.settings.Restricted
 import app.orchard.tv.settings.RestrictedKind
 import app.orchard.tv.xgimi.XgimiDefaultHome
+import app.orchard.tv.xgimi.XgimiFork
 import app.orchard.tv.settings.FocusStyle
 import app.orchard.tv.settings.UiSounds
 import app.orchard.tv.settings.Effects
@@ -434,22 +435,25 @@ fun WallpaperSheet(
                 Spacer(Modifier.height(22.dp))
                 SectionTitle(R.string.cc_about)
                 Group(stringResource(R.string.cc_about_version, Updates.current) + " · " + BuildConfig.FLAVOR) { note ->
-                    val latest = Updates.available
-                    SettingRow(R.string.cc_about_update, null, note, first = true) {
-                        // Now the last row that takes focus: bring the note under it into view too.
-                        Box(Modifier.onFocusChanged { if (it.hasFocus) scope.launch { scroll.animateScrollTo(scroll.maxValue) } }) {
-                            ActionChip(
-                                latest?.let { stringResource(R.string.cc_update_to, it) } ?: stringResource(R.string.cc_about_latest),
-                                Glyph.ChevronRight,
-                                // Nothing newer known: look again now.
-                                onClick = { if (latest != null) onUpdate() else Updates.checkIfStale(force = true) },
-                            )
+                    if (!XgimiFork.UPSTREAM_UPDATES_DISABLED) {
+                        val latest = Updates.available
+                        SettingRow(R.string.cc_about_update, null, note, first = true) {
+                            // Now the last row that takes focus: bring the note under it into view too.
+                            Box(Modifier.onFocusChanged { if (it.hasFocus) scope.launch { scroll.animateScrollTo(scroll.maxValue) } }) {
+                                ActionChip(
+                                    latest?.let { stringResource(R.string.cc_update_to, it) } ?: stringResource(R.string.cc_about_latest),
+                                    Glyph.ChevronRight,
+                                    // Nothing newer known: look again now.
+                                    onClick = { if (latest != null) onUpdate() else Updates.checkIfStale(force = true) },
+                                )
+                            }
                         }
                     }
                     SettingRow(
                         R.string.xgimi_default_home,
                         stringResource(R.string.xgimi_default_home_hint),
                         note,
+                        first = XgimiFork.UPSTREAM_UPDATES_DISABLED,
                     ) {
                         if (homeStatus == HomeStatus.Default) {
                             Row(

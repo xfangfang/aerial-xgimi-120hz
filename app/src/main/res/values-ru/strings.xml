@@ -58,6 +58,8 @@
     <string name="xgimi_120hz">Высокая частота 120 Гц</string>
     <string name="xgimi_120hz_notice_title">О режиме повышенной частоты 120 Гц</string>
     <string name="xgimi_120hz_notice_message">В обычном режиме и режиме 120 Гц используются отдельные данные приложений — настройки и данные для входа не общие.\nНастройки режима 120 Гц будут потеряны при удалении Aerial.</string>
+    <string name="xgimi_system_hfr_notice_title">Системный режим повышенной частоты</string>
+    <string name="xgimi_system_hfr_notice_message">Это приложение по умолчанию использует режим повышенной частоты 120 Гц, изменить это нельзя.</string>
     <string name="xgimi_blackbox_adding">Вход в режим высокой частоты 120 Гц: %1$s…</string>
     <string name="xgimi_blackbox_not_ready">Режим высокой частоты 120 Гц ещё не готов. Повторите чуть позже.</string>
     <string name="xgimi_blackbox_not_ready_reason">Режим высокой частоты 120 Гц не готов: %1$s</string>

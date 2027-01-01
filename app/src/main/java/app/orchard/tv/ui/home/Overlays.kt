@@ -71,6 +71,7 @@ import app.orchard.tv.ui.components.dismissOnTap
 import app.orchard.tv.xgimi.XgimiRefreshApps
 import app.orchard.tv.xgimi.XgimiRefreshNotice
 import app.orchard.tv.xgimi.XgimiSupport
+import app.orchard.tv.xgimi.XgimiSystemHfr
 import app.orchard.tv.ui.components.liquidGlass
 import app.orchard.tv.settings.AerialSettings
 import app.orchard.tv.ui.components.smoothBackground
@@ -186,7 +187,8 @@ fun AppMenu(
     // menu as it grows in.
     val customIcon = remember(shownApp.key, CustomIcons.version) { CustomIcons.has(shownApp.key) }
     val highRefreshSupported = remember { XgimiSupport.isSupportedDevice(context) }
-    val highRefreshEnabled = highRefreshSupported && XgimiRefreshApps.isEnabled(context, shownApp.key)
+    val systemHighRefresh = highRefreshSupported && XgimiSystemHfr.isSystemDefault(shownApp.packageName)
+    val highRefreshEnabled = systemHighRefresh || (highRefreshSupported && XgimiRefreshApps.isEnabled(context, shownApp.key))
 
     BackHandler(enabled = visible) { if (page != MenuPage.Main) page = MenuPage.Main else onDismiss() }
     LaunchedEffect(visible, page) {
@@ -261,15 +263,19 @@ fun AppMenu(
                                     Glyph.Speed,
                                     stringResource(R.string.xgimi_120hz),
                                     {
-                                        // Read the current value at activation time; a D-pad
-                                        // callback must not rely on a value captured before the
-                                        // previous toggle recomposed this row.
-                                        XgimiRefreshApps.setEnabled(
-                                            context,
-                                            shownApp.key,
-                                            !XgimiRefreshApps.isEnabled(context, shownApp.key),
-                                        )
-                                        XgimiRefreshNotice.show(context)
+                                        if (systemHighRefresh) {
+                                            XgimiRefreshNotice.showSystemDefault(context)
+                                        } else {
+                                            // Read the current value at activation time; a D-pad
+                                            // callback must not rely on a value captured before the
+                                            // previous toggle recomposed this row.
+                                            XgimiRefreshApps.setEnabled(
+                                                context,
+                                                shownApp.key,
+                                                !XgimiRefreshApps.isEnabled(context, shownApp.key),
+                                            )
+                                            XgimiRefreshNotice.show(context)
+                                        }
                                     },
                                     trailing = stringResource(if (highRefreshEnabled) R.string.st_on else R.string.st_off),
                                 )

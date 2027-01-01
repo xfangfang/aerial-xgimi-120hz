@@ -95,6 +95,7 @@ import app.orchard.tv.wallpaper.ScreensaverMode
 import app.orchard.tv.xgimi.XgimiBlackBox
 import app.orchard.tv.xgimi.XgimiRefreshApps
 import app.orchard.tv.xgimi.XgimiSupport
+import app.orchard.tv.xgimi.XgimiSystemHfr
 import app.orchard.tv.xgimi.XgimiStartupPrompts
 import app.orchard.tv.system.SystemScreensaver
 import app.orchard.tv.system.WhaleyBoot
@@ -1351,6 +1352,7 @@ open class MainActivity : ComponentActivity() {
         if (app.source == null && app.shortcut == null && app.folder == null &&
             app.packageName != packageName &&
             XgimiSupport.isSupportedDevice(this) &&
+            !XgimiSystemHfr.isSystemDefault(app.packageName) &&
             XgimiRefreshApps.isEnabled(this, app.key)
         ) {
             launchThroughBlackBox(app)

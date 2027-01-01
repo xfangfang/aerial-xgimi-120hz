@@ -7,13 +7,18 @@
 
 - **包名**：`com.xgimi.uirefreshratetest`，版本 `2.41-xgimi`（versionCode 206）。
   保留已验证过的极米 120 Hz 测试包名。
-- **长按菜单 120HZ 高刷**：只对真实 App 显示，默认关闭，按应用持久化；开启后走
+- **长按菜单 120HZ 高刷**：只对真实 App 显示，普通应用默认关闭，按应用持久化；开启后走
   BlackBox，关闭后继续走 Aerial 原有的直启路径。非极米或没有 120 Hz 显示模式的
   设备上不显示此选项。每次切换都会弹出提示：两种模式使用独立的应用数据，配置和登录
   状态不共享；120HZ 高刷模式下的配置会随 Aerial 卸载而消失，后一句在提示中单独换行。
   提示正文使用 20sp 字号和 1.5 倍行距，标题再放大 20%，便于在投影上远距离阅读。
   菜单图标是仪表盘（速度/高刷），
   与“开机时打开”的电源图标区分开。
+- **系统默认高刷名单**：运行时读取 `/vendor/etc/xgimisys/sys_pkg_hfr.json` 的
+  `hfrList`，把 `hfr` 为 120（当前固件为 `120fps`）的应用视为系统默认高刷。此类应用在
+  长按菜单中固定显示“开”，点击不会写入或改变 Aerial 的开关，只弹出“系统默认高刷模式 /
+  该应用由系统默认启用 120HZ 高刷模式，不支持调整。”；启动仍走系统直启，不进入
+  BlackBox。读取失败时按空名单处理，不影响普通应用的开关。
 - 未在高刷模式下运行过的应用首次打开时，提示“正在进入 120HZ 高刷模式：<应用名>…”；
   就绪、开启失败和启动失败等用户可见文案也统一使用“120HZ 高刷模式”，不再出现
   “虚拟环境”这一内部术语。
@@ -91,13 +96,19 @@ adb install -r app/build/outputs/apk/standard/release/app-standard-release.apk
   默认桌面”，再次确认可恢复 Aerial 默认。上游更新按钮不显示。
 - 长按 App 出现“120HZ高刷”，使用仪表盘图标（与“开机时打开”的电源图标区分），初始为
   “关”；开启后为“开”，偏好跨进程保留。
+- 设备上的 `/vendor/etc/xgimisys/sys_pkg_hfr.json` 可读，当前含 14 个包。`应用中心`
+  （`com.xgimi.newappmarket`）在该名单中，长按菜单固定显示“开”；点击后仅弹出“系统默认
+  高刷模式 / 该应用由系统默认启用 120HZ 高刷模式，不支持调整。”，弹窗关闭后仍为“开”。
+  启动后顶层是真实的 `com.xgimi.newappmarket/.module_appmarket.view.AppMarketActivity`，
+  不是 BlackBox 的 `ProxyActivity`。芒果TV 的普通开关仍可正常切换，开启后仍经 BlackBox
+  启动。
 - 开启时 `芒果TV` 经 BlackBox 启动，顶层为
   `com.xgimi.uirefreshratetest/top.niunaijun.blackbox.proxy.ProxyActivity$P0`，
   虚拟应用正常渲染；关闭后再次启动为真实应用自己的 `ChannelHomeActivity`。
 - BlackBox 的 `:black` 进程运行；设备已启用无障碍服务列表中没有 Aerial 的
   `HomeGuardService`。
 - 默认桌面解析器、首次提示、角色弹窗和 App 菜单均可在遥控器方向键/OK/返回下操作。
-- standard Debug 单元测试全套通过：460 个测试、0 失败、34 个跳过。跳过的都是本 fork
+- standard Debug 单元测试全套通过：464 个测试、0 失败、34 个跳过。跳过的都是本 fork
   有意关闭的 Home Guard 复活/绑定测试（`RevivalListenerTest`、`CecHomeDirectBootTest`
   的守护绑定用例）和上游自更新会话测试（`UpdateSessionTest`）。
 
@@ -120,3 +131,5 @@ adb install -r app/build/outputs/apk/standard/release/app-standard-release.apk
   显示 ADB 手动方案（此时再次请求角色不会生效）；执行该命令即可恢复。
 - 关闭默认桌面必须经过系统“默认主屏幕应用”页面选择另一个桌面，无法在应用内一键静默
   完成；这是 Android 对普通应用的权限限制，不是界面遗漏。
+- 系统默认高刷名单只读取 `/vendor/etc/xgimisys/sys_pkg_hfr.json`；文件缺失、不可读或
+  格式变化时按空名单处理，对应应用恢复普通可切换行为。

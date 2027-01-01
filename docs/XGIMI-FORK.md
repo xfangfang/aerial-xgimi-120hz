@@ -80,6 +80,9 @@ adb install -r app/build/outputs/apk/standard/release/app-standard-release.apk
 - BlackBox 的 `:black` 进程运行；设备已启用无障碍服务列表中没有 Aerial 的
   `HomeGuardService`。
 - 默认桌面解析器、首次提示、角色弹窗和 App 菜单均可在遥控器方向键/OK/返回下操作。
+- standard Debug 单元测试全套通过：459 个测试、0 失败、34 个跳过。跳过的都是本 fork
+  有意关闭的 Home Guard 复活/绑定测试（`RevivalListenerTest`、`CecHomeDirectBootTest`
+  的守护绑定用例）和上游自更新会话测试（`UpdateSessionTest`）。
 
 说明：
 
@@ -96,4 +99,3 @@ adb install -r app/build/outputs/apk/standard/release/app-standard-release.apk
 - 极米自定义系统设置没有标准的应用“所有文件访问权限”设置页；本阶段按需求未处理。
   高刷启动不依赖该权限，缺少时 BlackBox 会继续启动。
 - 虚拟应用的首次加入和启动由 BlackBox Core 负责，未实现多用户、应用卸载或虚拟应用更新管理。
-

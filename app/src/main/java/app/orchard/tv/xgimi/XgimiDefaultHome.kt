@@ -10,7 +10,7 @@ import android.provider.Settings
 import app.orchard.tv.R
 
 /**
- * Sets the projector's default Home from inside the app.
+ * Manages the projector's default Home from inside the app.
  *
  * A normal app cannot run `cmd package set-home-activity`; the supported equivalent on Android
  * 10+ is the system HOME role dialog. Some OEM builds (including XGIMI's custom settings) do not
@@ -51,6 +51,36 @@ object XgimiDefaultHome {
         }
         showManualFallback(activity)
         return false
+    }
+
+    /**
+     * Opens the system's "Default home app" chooser. Android has no public API that lets an
+     * ordinary app silently give up the HOME role, so the in-app action must still end on the
+     * system page, where choosing 极米桌面 transfers the role away from Aerial. (The app's "Set
+     * as default home" action uses the system role request dialog instead.)
+     */
+    fun openHomeSettings(activity: Activity): Boolean {
+        val started = runCatching {
+            activity.startActivity(Intent(Settings.ACTION_HOME_SETTINGS))
+            true
+        }.getOrDefault(false)
+        if (!started) showDisableManualFallback(activity)
+        return started
+    }
+
+    private fun showDisableManualFallback(activity: Activity) {
+        // RoleManager is Android 10+; before that a device without a Home settings page has no
+        // in-app route at all on this fork's supported devices.
+        val command = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+            "adb shell cmd role remove-role-holder --user 0 android.app.role.HOME ${activity.packageName}"
+        } else {
+            "adb shell cmd package set-home-activity --user 0 com.xgimi.home"
+        }
+        AlertDialog.Builder(activity)
+            .setTitle(R.string.xgimi_disable_default_home)
+            .setMessage(activity.getString(R.string.xgimi_disable_default_home_manual_message, command))
+            .setPositiveButton(android.R.string.ok, null)
+            .show()
     }
 
     private fun showManualFallback(activity: Activity) {

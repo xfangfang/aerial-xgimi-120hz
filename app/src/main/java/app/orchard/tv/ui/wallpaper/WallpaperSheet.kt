@@ -451,19 +451,38 @@ fun WallpaperSheet(
                     }
                     SettingRow(
                         R.string.xgimi_default_home,
-                        stringResource(R.string.xgimi_default_home_hint),
+                        stringResource(
+                            if (homeStatus == HomeStatus.Default) R.string.xgimi_default_home_on_hint
+                            else R.string.xgimi_default_home_hint,
+                        ),
                         note,
                         first = XgimiFork.UPSTREAM_UPDATES_DISABLED,
                     ) {
                         if (homeStatus == HomeStatus.Default) {
                             Row(
                                 verticalAlignment = Alignment.CenterVertically,
-                                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                                horizontalArrangement = Arrangement.spacedBy(10.dp),
                             ) {
-                                GlyphIcon(Glyph.Check, Palette.Green, 16.dp)
-                                BasicText(
-                                    stringResource(R.string.cc_home_default),
-                                    style = Type.Body.copy(color = Palette.SecondaryLabel),
+                                Row(
+                                    verticalAlignment = Alignment.CenterVertically,
+                                    horizontalArrangement = Arrangement.spacedBy(6.dp),
+                                ) {
+                                    GlyphIcon(Glyph.Check, Palette.Green, 16.dp)
+                                    BasicText(
+                                        stringResource(R.string.cc_home_default),
+                                        style = Type.Body.copy(color = Palette.SecondaryLabel),
+                                    )
+                                }
+                                ActionChip(
+                                    stringResource(R.string.xgimi_disable_default_home),
+                                    Glyph.ChevronRight,
+                                    onClick = {
+                                        // Leave the sheet before the system page: picking another
+                                        // launcher takes the viewer straight to it, and a later
+                                        // return to Aerial should land on Home, not this panel.
+                                        onDismiss()
+                                        (context as? Activity)?.let { XgimiDefaultHome.openHomeSettings(it) }
+                                    },
                                 )
                             }
                         } else {

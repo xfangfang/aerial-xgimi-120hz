@@ -25,6 +25,10 @@
   优先调用 Android 10+ 的 `RoleManager` 请求 `ROLE_HOME`（系统“设为默认主屏幕应用”
   弹窗）。若系统不提供该弹窗，则显示手动方案，包含本机已验证可用的 ADB 命令：
   `adb shell cmd package set-home-activity --user 0 com.xgimi.uirefreshratetest/.MainActivity`。
+  Aerial 已是默认桌面时，同一行显示“关闭默认桌面”：点击后打开系统的
+  “默认主屏幕应用”选择页，选择“极米桌面”即可把 HOME 角色交还给原桌面。Android
+  没有让普通应用静默撤销 HOME 角色的公开 API，所以最后一步必须在系统页面选择；系统
+  不提供该页面时显示等价的 ADB 移除角色命令。
 - **首次进入询问**：每个安装首次进入且 Aerial 尚不是默认桌面时，询问是否设为默认桌面；
   “暂不设置”后不再自动询问。清除 Aerial 数据可重置。
 - **不支持设备提示**：进入时若设备不是极米、或显示模式没有 120 Hz，则每次冷启动
@@ -78,7 +82,10 @@ adb install -r app/build/outputs/apk/standard/release/app-standard-release.apk
 - `adb shell cmd package set-home-activity --user 0 com.xgimi.uirefreshratetest/.MainActivity`
   返回 Success，并在干净状态下写入 `mAlways=true` 的首选记录。
 - “个性化 → 关于 Aerial”在非默认桌面时显示可点击的“设为默认桌面”，点击后可完成角色
-  请求并重新把 Aerial 设为默认；上游更新按钮不显示。
+  请求并重新把 Aerial 设为默认；为默认桌面时显示“关闭默认桌面”，按确认键会打开系统
+  的“默认主屏幕应用”选择页。用遥控器选择“极米桌面”后，HOME 角色持有人变为
+  `com.xgimi.home` 并直接回到极米桌面；从极米桌面重新打开 Aerial 时入口变回“设为
+  默认桌面”，再次确认可恢复 Aerial 默认。上游更新按钮不显示。
 - 长按 App 出现“120HZ高刷”，初始为“关”；开启后为“开”，偏好跨进程保留。
 - 开启时 `芒果TV` 经 BlackBox 启动，顶层为
   `com.xgimi.uirefreshratetest/top.niunaijun.blackbox.proxy.ProxyActivity$P0`，
@@ -86,7 +93,7 @@ adb install -r app/build/outputs/apk/standard/release/app-standard-release.apk
 - BlackBox 的 `:black` 进程运行；设备已启用无障碍服务列表中没有 Aerial 的
   `HomeGuardService`。
 - 默认桌面解析器、首次提示、角色弹窗和 App 菜单均可在遥控器方向键/OK/返回下操作。
-- standard Debug 单元测试全套通过：459 个测试、0 失败、34 个跳过。跳过的都是本 fork
+- standard Debug 单元测试全套通过：460 个测试、0 失败、34 个跳过。跳过的都是本 fork
   有意关闭的 Home Guard 复活/绑定测试（`RevivalListenerTest`、`CecHomeDirectBootTest`
   的守护绑定用例）和上游自更新会话测试（`UpdateSessionTest`）。
 
@@ -107,3 +114,5 @@ adb install -r app/build/outputs/apk/standard/release/app-standard-release.apk
 - 虚拟应用的首次加入和启动由 BlackBox Core 负责，未实现多用户、应用卸载或虚拟应用更新管理。
 - 若清除 Aerial 应用数据后系统仍保留其 HOME 角色但已重置首选记录，默认桌面入口会直接
   显示 ADB 手动方案（此时再次请求角色不会生效）；执行该命令即可恢复。
+- 关闭默认桌面必须经过系统“默认主屏幕应用”页面选择另一个桌面，无法在应用内一键静默
+  完成；这是 Android 对普通应用的权限限制，不是界面遗漏。

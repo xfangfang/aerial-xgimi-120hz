@@ -72,7 +72,10 @@
     <string name="xgimi_blackbox_launch_failed">Could not start %1$s in 120 Hz high-refresh mode.</string>
     <string name="xgimi_default_home">Default home</string>
     <string name="xgimi_default_home_hint">Make Aerial the projector\'s Home screen.</string>
+    <string name="xgimi_default_home_on_hint">Aerial is the projector\'s default home. Turn it off and choose another launcher on the system screen.</string>
     <string name="xgimi_set_default_home">Set as default home</string>
+    <string name="xgimi_disable_default_home">Turn off default home</string>
+    <string name="xgimi_disable_default_home_manual_message">The system did not provide a default-home chooser. Run this command from a computer with ADB to stop Aerial from being the default home:\n\n%1$s</string>
     <string name="xgimi_default_home_manual_title">Set Aerial as default home</string>
     <string name="xgimi_default_home_manual_message">The system did not provide a default-home prompt. Run this command from a computer with ADB:\n\n%1$s</string>
     <string name="xgimi_open_home_settings">Open Home settings</string>

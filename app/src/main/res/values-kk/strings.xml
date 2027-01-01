@@ -66,7 +66,10 @@
     <string name="xgimi_blackbox_launch_failed">%1$s 120 Гц жоғары жиілік режимінде іске қосылмады.</string>
     <string name="xgimi_default_home">Бастапқы экран</string>
     <string name="xgimi_default_home_hint">Aerial проектордың бастапқы экраны болсын.</string>
+    <string name="xgimi_default_home_on_hint">Aerial қазір проектордың бастапқы экраны ретінде қолданылуда. Оны өшіріп, жүйе терезесінде басқа лаунчерді таңдаңыз.</string>
     <string name="xgimi_set_default_home">Бастапқы экран ету</string>
+    <string name="xgimi_disable_default_home">Бастапқы экранды өшіру</string>
+    <string name="xgimi_disable_default_home_manual_message">Жүйе бастапқы экранды таңдауды ұсынбады. Aerial енді бастапқы экран болмауы үшін компьютерде ADB арқылы мына пәрменді орындаңыз:\n\n%1$s</string>
     <string name="xgimi_default_home_manual_title">Aerial бастапқы экранын орнату</string>
     <string name="xgimi_default_home_manual_message">Жүйе бастапқы экранды таңдауды ұсынбады. Компьютерде ADB арқылы мына пәрменді орындаңыз:\n\n%1$s</string>
     <string name="xgimi_open_home_settings">Home параметрлерін ашу</string>

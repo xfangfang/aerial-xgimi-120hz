@@ -66,7 +66,10 @@
     <string name="xgimi_blackbox_launch_failed">Не вдалося запустити %1$s в режимі високої частоти 120 Гц.</string>
     <string name="xgimi_default_home">Домашній екран</string>
     <string name="xgimi_default_home_hint">Зробити Aerial домашнім екраном проєктора.</string>
+    <string name="xgimi_default_home_on_hint">Aerial зараз використовується як домашній екран проєктора. Вимкніть його та виберіть інший лаунчер у системному вікні.</string>
     <string name="xgimi_set_default_home">Зробити домашнім</string>
+    <string name="xgimi_disable_default_home">Вимкнути домашній екран</string>
+    <string name="xgimi_disable_default_home_manual_message">Система не надала вибір домашнього екрана. Виконайте цю команду з комп\'ютера через ADB, щоб Aerial більше не був домашнім екраном:\n\n%1$s</string>
     <string name="xgimi_default_home_manual_title">Зробити Aerial домашнім екраном</string>
     <string name="xgimi_default_home_manual_message">Система не запропонувала вибір домашнього екрана. Виконайте цю команду з комп\'ютера через ADB:\n\n%1$s</string>
     <string name="xgimi_open_home_settings">Відкрити налаштування Home</string>

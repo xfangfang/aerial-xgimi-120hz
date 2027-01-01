@@ -258,7 +258,7 @@ fun AppMenu(
                                 shownApp.key != context.packageName
                             ) {
                                 MenuRow(
-                                    Glyph.Power,
+                                    Glyph.Speed,
                                     stringResource(R.string.xgimi_120hz),
                                     {
                                         // Read the current value at activation time; a D-pad

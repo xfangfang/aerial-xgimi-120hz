@@ -62,6 +62,12 @@
     <string name="xgimi_blackbox_install_failed">Не вдалося додати %1$s до BlackBox.</string>
     <string name="xgimi_blackbox_install_failed_reason">Не вдалося додати %1$s до BlackBox: %2$s</string>
     <string name="xgimi_blackbox_launch_failed">Не вдалося запустити %1$s через BlackBox.</string>
+    <string name="xgimi_default_home">Домашній екран</string>
+    <string name="xgimi_default_home_hint">Зробити Aerial домашнім екраном проєктора.</string>
+    <string name="xgimi_set_default_home">Зробити домашнім</string>
+    <string name="xgimi_default_home_manual_title">Зробити Aerial домашнім екраном</string>
+    <string name="xgimi_default_home_manual_message">Система не запропонувала вибір домашнього екрана. Виконайте цю команду з комп\'ютера через ADB:\n\n%1$s</string>
+    <string name="xgimi_open_home_settings">Відкрити налаштування Home</string>
     <string name="menu_info">Про застосунок</string>
     <string name="menu_uninstall">Видалити</string>
     <string name="move_hint">Стрілками переміщуйте · після завершення натисніть OK</string>

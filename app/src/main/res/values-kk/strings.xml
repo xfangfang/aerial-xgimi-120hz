@@ -62,6 +62,12 @@
     <string name="xgimi_blackbox_install_failed">%1$s BlackBox жүйесіне қосылмады.</string>
     <string name="xgimi_blackbox_install_failed_reason">%1$s BlackBox жүйесіне қосылмады: %2$s</string>
     <string name="xgimi_blackbox_launch_failed">%1$s BlackBox арқылы іске қосылмады.</string>
+    <string name="xgimi_default_home">Бастапқы экран</string>
+    <string name="xgimi_default_home_hint">Aerial проектордың бастапқы экраны болсын.</string>
+    <string name="xgimi_set_default_home">Бастапқы экран ету</string>
+    <string name="xgimi_default_home_manual_title">Aerial бастапқы экранын орнату</string>
+    <string name="xgimi_default_home_manual_message">Жүйе бастапқы экранды таңдауды ұсынбады. Компьютерде ADB арқылы мына пәрменді орындаңыз:\n\n%1$s</string>
+    <string name="xgimi_open_home_settings">Home параметрлерін ашу</string>
     <string name="menu_info">Қолданба туралы</string>
     <string name="menu_uninstall">Жою</string>
     <string name="move_hint">Жылжыту үшін көрсеткілерді пайдаланыңыз · аяқталғанда OK басыңыз</string>

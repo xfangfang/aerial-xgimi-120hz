@@ -1,5 +1,6 @@
 package app.orchard.tv.ui.wallpaper
 
+import android.app.Activity
 import android.os.Build
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedVisibility
@@ -80,6 +81,7 @@ import app.orchard.tv.settings.AerialSettings
 import app.orchard.tv.settings.ClockHours
 import app.orchard.tv.settings.Restricted
 import app.orchard.tv.settings.RestrictedKind
+import app.orchard.tv.xgimi.XgimiDefaultHome
 import app.orchard.tv.settings.FocusStyle
 import app.orchard.tv.settings.UiSounds
 import app.orchard.tv.settings.Effects
@@ -444,16 +446,31 @@ fun WallpaperSheet(
                             )
                         }
                     }
-                    val (dot, label) = when (homeStatus) {
-                        HomeStatus.Default -> Palette.Green to R.string.cc_home_default
-                        HomeStatus.Guarded -> Palette.Green to R.string.cc_home_guarded
-                        HomeStatus.NotDefault -> Palette.Orange to R.string.cc_home_not_default
-                    }
-                    // Not a control: shown as a row of the group, without focus.
-                    Box(Modifier.padding(start = 18.dp).fillMaxWidth().height(1.dp).background(Palette.Hairline))
-                    Row(Modifier.fillMaxWidth().height(58.dp).padding(start = 18.dp, end = 24.dp), verticalAlignment = Alignment.CenterVertically) {
-                        BasicText(stringResource(label), style = Type.Body, modifier = Modifier.weight(1f), maxLines = 1)
-                        Box(Modifier.size(10.dp).clip(CircleShape).background(dot))
+                    SettingRow(
+                        R.string.xgimi_default_home,
+                        stringResource(R.string.xgimi_default_home_hint),
+                        note,
+                    ) {
+                        if (homeStatus == HomeStatus.Default) {
+                            Row(
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                            ) {
+                                GlyphIcon(Glyph.Check, Palette.Green, 16.dp)
+                                BasicText(
+                                    stringResource(R.string.cc_home_default),
+                                    style = Type.Body.copy(color = Palette.SecondaryLabel),
+                                )
+                            }
+                        } else {
+                            ActionChip(
+                                stringResource(R.string.xgimi_set_default_home),
+                                Glyph.ChevronRight,
+                                onClick = {
+                                    (context as? Activity)?.let { XgimiDefaultHome.request(it) }
+                                },
+                            )
+                        }
                     }
                 }
                 Spacer(Modifier.height(24.dp))

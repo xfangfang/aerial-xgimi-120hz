@@ -68,6 +68,12 @@
     <string name="xgimi_blackbox_install_failed">Could not add %1$s to BlackBox.</string>
     <string name="xgimi_blackbox_install_failed_reason">Could not add %1$s to BlackBox: %2$s</string>
     <string name="xgimi_blackbox_launch_failed">Could not start %1$s through BlackBox.</string>
+    <string name="xgimi_default_home">Default home</string>
+    <string name="xgimi_default_home_hint">Make Aerial the projector\'s Home screen.</string>
+    <string name="xgimi_set_default_home">Set as default home</string>
+    <string name="xgimi_default_home_manual_title">Set Aerial as default home</string>
+    <string name="xgimi_default_home_manual_message">The system did not provide a default-home prompt. Run this command from a computer with ADB:\n\n%1$s</string>
+    <string name="xgimi_open_home_settings">Open Home settings</string>
     <string name="menu_info">App Info</string>
     <string name="menu_uninstall">Uninstall</string>
     <string name="move_hint">Use the arrows to move · Press OK when done</string>

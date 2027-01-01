@@ -65,8 +65,10 @@ android {
 
     buildTypes {
         release {
-            isMinifyEnabled = true
-            isShrinkResources = true
+            // BlackBox Core starts its service process and resolves much of its runtime through
+            // reflection. Keep the shrinker out of the release variant used on the projector.
+            isMinifyEnabled = false
+            isShrinkResources = false
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
             signingConfig = signingConfigs.findByName("aerial") ?: signingConfigs.getByName("debug")
         }

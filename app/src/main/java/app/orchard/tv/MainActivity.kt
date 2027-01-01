@@ -92,6 +92,7 @@ import app.orchard.tv.system.MstarSources
 import app.orchard.tv.wallpaper.AerialFormats
 import app.orchard.tv.wallpaper.HdrStills
 import app.orchard.tv.wallpaper.ScreensaverMode
+import app.orchard.tv.xgimi.XgimiBlackBox
 import app.orchard.tv.system.SystemScreensaver
 import app.orchard.tv.system.WhaleyBoot
 import app.orchard.tv.system.WhaleyCecSwitch
@@ -286,6 +287,7 @@ class MainActivity : ComponentActivity() {
     private fun startReal(savedInstanceState: Bundle?) {
         if (realStarted) return
         realStarted = true
+        XgimiBlackBox.onBeforeMainActivityOnCreate(this)
         val fromLocked = locked
         if (locked) {
             locked = false
@@ -371,6 +373,7 @@ class MainActivity : ComponentActivity() {
         } else {
             setContent(content = home)
         }
+        XgimiBlackBox.onAfterMainActivityOnCreate(this)
 
         Receivers.register(
             this, screenOnReceiver,

@@ -125,7 +125,7 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withTimeoutOrNull
 
-class MainActivity : ComponentActivity() {
+open class MainActivity : ComponentActivity() {
 
     private val vm by viewModels<HomeViewModel>()
     private var highRefreshLaunchBusy = false

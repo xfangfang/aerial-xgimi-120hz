@@ -8,9 +8,8 @@
              Read from MT5879's verifier; failing log without it from a 75T7L Pro (MT9655, Android 14), #983.
              Other firmwares ignore it. -->
         <meta-data android:name="com.tcl.app.type" android:value="com.tcl.ui" />
-        <activity-alias
+        <activity
             android:name="com.xgimi.uirefreshratetest.MainActivity"
-            android:targetActivity="app.orchard.tv.MainActivity"
             android:exported="true">
             <!-- CVTE firmware (ro.CVT_EN_COMMON_HOME_INTENT=1) sends Home and boot as MAIN + HOME + COMMON_HOME,
                  which only matches a filter listing all of them. Kept in this filter, not a second one: a plain
@@ -38,6 +37,6 @@
                 <category android:name="android.intent.category.HOME.CC" />
                 <category android:name="android.intent.category.DEFAULT" />
             </intent-filter>
-        </activity-alias>
+        </activity>
     </application>
 </manifest>

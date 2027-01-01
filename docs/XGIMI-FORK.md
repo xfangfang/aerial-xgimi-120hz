@@ -14,6 +14,8 @@
   设备上不显示此选项。每次切换都会弹出提示：两种模式使用独立的应用数据，配置和登录
   状态不共享；120HZ 高刷模式下的配置会随 Aerial 卸载而消失，后一句在提示中单独换行。
   提示正文使用 20sp 字号和 1.5 倍行距，标题再放大 20%，便于在投影上远距离阅读。
+  普通应用切换高刷时，说明弹窗点击“确定”会自动关闭长按菜单；系统默认高刷名单的只读
+  提示仍只关闭弹窗。
   菜单图标是仪表盘（速度/高刷），
   与“开机时打开”的电源图标区分开。
 - **系统默认高刷名单**：运行时读取 `/vendor/etc/xgimisys/sys_pkg_hfr.json` 的
@@ -100,6 +102,8 @@ adb install -r app/build/outputs/apk/standard/release/app-standard-release.apk
   默认桌面”，再次确认可恢复 Aerial 默认。上游更新按钮不显示。
 - 长按 App 出现“120HZ高刷”，使用仪表盘图标（与“开机时打开”的电源图标区分），初始为
   “关”；开启后为“开”，偏好跨进程保留。
+- 普通应用切换高刷后，点击说明弹窗的“确定”，弹窗和长按菜单会同时关闭，焦点回到
+  桌面磁贴；开→关与关→开两个方向均已验证。`wiliwili` 测试前为“开”，测试后已恢复。
 - 设备上的 `/vendor/etc/xgimisys/sys_pkg_hfr.json` 可读，当前含 14 个包。`应用中心`
   （`com.xgimi.newappmarket`）在该名单中，长按菜单固定显示“开”；点击后仅弹出“系统默认
   高刷模式 / 该应用由系统默认启用 120HZ 高刷模式，不支持调整。”，弹窗关闭后仍为“开”。
@@ -115,7 +119,7 @@ adb install -r app/build/outputs/apk/standard/release/app-standard-release.apk
 - BlackBox 的 `:black` 进程运行；设备已启用无障碍服务列表中没有 Aerial 的
   `HomeGuardService`。
 - 默认桌面解析器、首次提示、角色弹窗和 App 菜单均可在遥控器方向键/OK/返回下操作。
-- standard Debug 单元测试全套通过：464 个测试、0 失败、34 个跳过。跳过的都是本 fork
+- standard Debug 单元测试全套通过：465 个测试、0 失败、34 个跳过。跳过的都是本 fork
   有意关闭的 Home Guard 复活/绑定测试（`RevivalListenerTest`、`CecHomeDirectBootTest`
   的守护绑定用例）和上游自更新会话测试（`UpdateSessionTest`）。
 

@@ -274,7 +274,10 @@ fun AppMenu(
                                                 shownApp.key,
                                                 !XgimiRefreshApps.isEnabled(context, shownApp.key),
                                             )
-                                            XgimiRefreshNotice.show(context)
+                                            // The toggle's explanation ends the interaction. Close
+                                            // the long-press menu on OK instead of making the
+                                            // viewer press Back to leave it.
+                                            XgimiRefreshNotice.show(context, onDismiss)
                                         }
                                     },
                                     trailing = stringResource(if (highRefreshEnabled) R.string.st_on else R.string.st_off),

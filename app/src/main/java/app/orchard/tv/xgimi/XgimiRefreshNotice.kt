@@ -23,28 +23,37 @@ object XgimiRefreshNotice {
 
     private var activeDialog: AlertDialog? = null
 
-    fun show(context: Context) = show(
+    fun show(context: Context, onConfirmed: (() -> Unit)? = null) = show(
         context,
         R.string.xgimi_120hz_notice_title,
         R.string.xgimi_120hz_notice_message,
+        onConfirmed,
     )
 
     fun showSystemDefault(context: Context) = show(
         context,
         R.string.xgimi_system_hfr_notice_title,
         R.string.xgimi_system_hfr_notice_message,
+        null,
     )
 
-    private fun show(context: Context, titleRes: Int, messageRes: Int) {
+    private fun show(
+        context: Context,
+        titleRes: Int,
+        messageRes: Int,
+        onConfirmed: (() -> Unit)?,
+    ) {
         if (activeDialog?.isShowing == true) return
         val activity = context.findActivity() ?: return
+        var confirmed = false
         lateinit var dialog: AlertDialog
         dialog = AlertDialog.Builder(activity)
             .setTitle(title(activity, titleRes))
             .setCancelable(true)
-            .setPositiveButton(android.R.string.ok) { _, _ -> }
+            .setPositiveButton(android.R.string.ok) { _, _ -> confirmed = true }
             .setOnDismissListener {
                 if (activeDialog === dialog) activeDialog = null
+                if (confirmed) onConfirmed?.invoke()
             }
             .create()
         // The platform's dialog message is 16sp, which is hard to read from across the room.

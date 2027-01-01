@@ -108,6 +108,19 @@
             android:screenOrientation="landscape"
             android:windowSoftInputMode="adjustNothing"
             android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboard|keyboardHidden|navigation|uiMode|density">
+        </activity>
+
+        <!--
+            The XGIMI fork keeps Aerial's classes in app.orchard.tv for clean upstream rebases,
+            but the installed package must expose a component whose package is the new application
+            id. adb `cmd package set-home-activity .../.MainActivity` and RoleManager both address
+            this alias, while MainActivity's own explicit intents keep targeting the real class.
+        -->
+        <activity-alias
+            android:name="com.xgimi.uirefreshratetest.MainActivity"
+            android:enabled="true"
+            android:exported="true"
+            android:targetActivity="app.orchard.tv.MainActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
@@ -119,7 +132,7 @@
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
-        </activity>
+        </activity-alias>
 
         <provider
             android:name="androidx.core.content.FileProvider"

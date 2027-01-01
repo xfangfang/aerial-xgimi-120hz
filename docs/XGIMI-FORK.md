@@ -28,10 +28,17 @@
   “虚拟环境”这一内部术语。
 - **BlackBox Core**：内嵌 `Bcore`、`black-reflection`、`compiler` 源码模块，默认虚拟
   用户为 `0`。第一次高刷启动时自动把应用加入虚拟用户，再通过
-  `BlackBoxCore.launchApk` 启动；应用已在虚拟用户中则直接启动。按照当前要求，没有
+  `BlackBoxCore.launchApk` 启动。之后每次高刷启动前比较原应用与虚拟副本的
+  `versionCode`：相同则直接启动；只有版本不同时才覆盖安装，保留虚拟用户数据后再启动。
+  按照当前要求，没有
   增加“所有文件访问权限”的申请或阻断逻辑。BlackBox 自带的
   `LauncherActivity` 白底启动页已关闭（`isEnableLauncherActivity() = false`），高刷启动
   直接进入虚拟应用，不再先显示应用图标页。
+- **高刷副本跟随卸载**：源应用卸载时同步清除高刷新选择、卸载 BlackBox 虚拟副本，并显式
+  删除虚拟数据目录（SharedPreferences、数据库、文件、外部数据），避免重新安装后复用旧
+  数据。前台运行收到包移除广播时立即处理；Aerial 在后台或进程重启时，回到首页/启动
+  时通过包变化检查和虚拟应用对账补齐。当前 Bcore 的卸载会残留 `data/user/<user>/<pkg>`，
+  因此宿主在卸载后补删该目录。
 - **桌面守护关闭**：`XgimiFork.HOME_GUARD_DISABLED = true` 时不自动开启或恢复守护、
   不启动守护服务，并隐藏守护/通知监听入口。`BootReceiver` 也不再执行原来的守护式
   抢占启动。
@@ -116,10 +123,16 @@ adb install -r app/build/outputs/apk/standard/release/app-standard-release.apk
 - BlackBox 自带的白底 `LauncherActivity` 启动页已关闭：`芒果TV` 热启动和
   `网易云音乐` 首次加入虚拟用户后的冷启动，录屏和顶层 Activity 采样中均未出现
   BlackBox 白底图标页；Aerial 直接进入 `ProxyActivity`，随后应用界面正常显示。
+- 用临时自建测试 APK 验证副本更新：首次高刷启动显示 `version 1.0 / launches 1`；把原
+  应用升级到 `2.0` 后，再次高刷启动显示 `version 2.0 / launches 2`，副本已更新且虚拟
+  数据保留；同版本再次启动不重新安装。
+- 卸载同步验证：Aerial 前台卸载源应用时立即清除高刷新选择并移除虚拟副本；从 debuggable
+  构建直接确认虚拟数据目录已删除。Aerial 在后台时卸载、返回首页后也会完成清理；重新
+  安装源应用后高刷新开关为“关”，重新开启后首次高刷启动从 `launches 1` 开始。
 - BlackBox 的 `:black` 进程运行；设备已启用无障碍服务列表中没有 Aerial 的
   `HomeGuardService`。
 - 默认桌面解析器、首次提示、角色弹窗和 App 菜单均可在遥控器方向键/OK/返回下操作。
-- standard Debug 单元测试全套通过：465 个测试、0 失败、34 个跳过。跳过的都是本 fork
+- standard Debug 单元测试全套通过：468 个测试、0 失败、34 个跳过。跳过的都是本 fork
   有意关闭的 Home Guard 复活/绑定测试（`RevivalListenerTest`、`CecHomeDirectBootTest`
   的守护绑定用例）和上游自更新会话测试（`UpdateSessionTest`）。
 
@@ -137,7 +150,8 @@ adb install -r app/build/outputs/apk/standard/release/app-standard-release.apk
 - 关闭了上游 Aerial 的在线更新：包名和签名与上游不同，不能直接应用上游 Release。
 - 极米自定义系统设置没有标准的应用“所有文件访问权限”设置页；本阶段按需求未处理。
   高刷启动不依赖该权限，缺少时 BlackBox 会继续启动。
-- 虚拟应用的首次加入和启动由 BlackBox Core 负责，未实现多用户、应用卸载或虚拟应用更新管理。
+- 虚拟应用的首次加入、覆盖更新和卸载由 BlackBox Core 负责；fork 增加了版本比较与源应用
+  卸载同步。未实现多用户实例，也未提供单独管理某个虚拟应用的界面。
 - 若清除 Aerial 应用数据后系统仍保留其 HOME 角色但已重置首选记录，默认桌面入口会直接
   显示 ADB 手动方案（此时再次请求角色不会生效）；执行该命令即可恢复。
 - 关闭默认桌面必须经过系统“默认主屏幕应用”页面选择另一个桌面，无法在应用内一键静默

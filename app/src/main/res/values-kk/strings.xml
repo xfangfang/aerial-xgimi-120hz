@@ -66,6 +66,9 @@
     <string name="xgimi_blackbox_install_failed">%1$s үшін 120 Гц жоғары жиілік режимін қосу мүмкін болмады.</string>
     <string name="xgimi_blackbox_install_failed_reason">%1$s үшін 120 Гц жоғары жиілік режимін қосу мүмкін болмады: %2$s</string>
     <string name="xgimi_blackbox_launch_failed">%1$s 120 Гц жоғары жиілік режимінде іске қосылмады.</string>
+    <string name="xgimi_blackbox_updating">120 Гц жоғары жиілік режиміндегі қосымшаны жаңарту: %1$s…</string>
+    <string name="xgimi_blackbox_update_failed">120 Гц жоғары жиілік режиміндегі «%1$s» қосымшасын жаңарту мүмкін болмады.</string>
+    <string name="xgimi_blackbox_update_failed_reason">120 Гц жоғары жиілік режиміндегі «%1$s» қосымшасын жаңарту мүмкін болмады: %2$s</string>
     <string name="xgimi_default_home">Бастапқы экран</string>
     <string name="xgimi_default_home_hint">Aerial проектордың бастапқы экраны болсын.</string>
     <string name="xgimi_default_home_on_hint">Aerial қазір проектордың бастапқы экраны ретінде қолданылуда. Оны өшіріп, жүйе терезесінде басқа лаунчерді таңдаңыз.</string>

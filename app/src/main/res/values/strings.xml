@@ -72,6 +72,9 @@
     <string name="xgimi_blackbox_install_failed">Could not enable 120 Hz high-refresh mode for %1$s.</string>
     <string name="xgimi_blackbox_install_failed_reason">Could not enable 120 Hz high-refresh mode for %1$s: %2$s</string>
     <string name="xgimi_blackbox_launch_failed">Could not start %1$s in 120 Hz high-refresh mode.</string>
+    <string name="xgimi_blackbox_updating">Updating app in 120 Hz high-refresh mode: %1$s…</string>
+    <string name="xgimi_blackbox_update_failed">Could not update %1$s in 120 Hz high-refresh mode.</string>
+    <string name="xgimi_blackbox_update_failed_reason">Could not update %1$s in 120 Hz high-refresh mode: %2$s</string>
     <string name="xgimi_default_home">Default home</string>
     <string name="xgimi_default_home_hint">Make Aerial the projector\'s Home screen.</string>
     <string name="xgimi_default_home_on_hint">Aerial is the projector\'s default home. Turn it off and choose another launcher on the system screen.</string>

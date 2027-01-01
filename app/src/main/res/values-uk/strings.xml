@@ -66,6 +66,9 @@
     <string name="xgimi_blackbox_install_failed">Не вдалося увімкнути режим високої частоти 120 Гц для %1$s.</string>
     <string name="xgimi_blackbox_install_failed_reason">Не вдалося увімкнути режим високої частоти 120 Гц для %1$s: %2$s</string>
     <string name="xgimi_blackbox_launch_failed">Не вдалося запустити %1$s в режимі високої частоти 120 Гц.</string>
+    <string name="xgimi_blackbox_updating">Оновлення застосунку в режимі високої частоти 120 Гц: %1$s…</string>
+    <string name="xgimi_blackbox_update_failed">Не вдалося оновити застосунок «%1$s» у режимі високої частоти 120 Гц.</string>
+    <string name="xgimi_blackbox_update_failed_reason">Не вдалося оновити застосунок «%1$s» у режимі високої частоти 120 Гц: %2$s</string>
     <string name="xgimi_default_home">Домашній екран</string>
     <string name="xgimi_default_home_hint">Зробити Aerial домашнім екраном проєктора.</string>
     <string name="xgimi_default_home_on_hint">Aerial зараз використовується як домашній екран проєктора. Вимкніть його та виберіть інший лаунчер у системному вікні.</string>

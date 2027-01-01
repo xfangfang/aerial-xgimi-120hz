@@ -38,6 +38,11 @@ object XgimiRefreshApps {
         return packageName in enabledPackages
     }
 
+    fun enabledSnapshot(context: Context): Set<String> {
+        if (!started) init(context)
+        return enabledPackages
+    }
+
     fun setEnabled(context: Context, packageName: String, enabled: Boolean) {
         if (!started) init(context)
         val next = updatedEnabledPackages(enabledPackages, packageName, enabled)

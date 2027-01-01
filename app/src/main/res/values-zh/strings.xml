@@ -72,6 +72,9 @@
     <string name="xgimi_blackbox_install_failed">无法为「%1$s」开启 120HZ 高刷模式。</string>
     <string name="xgimi_blackbox_install_failed_reason">无法为「%1$s」开启 120HZ 高刷模式：%2$s</string>
     <string name="xgimi_blackbox_launch_failed">无法通过 120HZ 高刷模式启动「%1$s」。</string>
+    <string name="xgimi_blackbox_updating">正在更新 120HZ 高刷模式中的应用：%1$s…</string>
+    <string name="xgimi_blackbox_update_failed">无法更新 120HZ 高刷模式中的应用「%1$s」。</string>
+    <string name="xgimi_blackbox_update_failed_reason">无法更新 120HZ 高刷模式中的应用「%1$s」：%2$s</string>
     <string name="xgimi_default_home">默认桌面</string>
     <string name="xgimi_default_home_hint">将 Aerial 设为投影的主屏幕。</string>
     <string name="xgimi_default_home_on_hint">Aerial 正在作为默认桌面。点击“关闭默认桌面”，在系统页面选择其他桌面即可切换。</string>

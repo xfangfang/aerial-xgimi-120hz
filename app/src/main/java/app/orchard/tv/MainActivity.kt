@@ -94,6 +94,7 @@ import app.orchard.tv.wallpaper.HdrStills
 import app.orchard.tv.wallpaper.ScreensaverMode
 import app.orchard.tv.xgimi.XgimiBlackBox
 import app.orchard.tv.xgimi.XgimiRefreshApps
+import app.orchard.tv.xgimi.XgimiRefreshSync
 import app.orchard.tv.xgimi.XgimiSupport
 import app.orchard.tv.xgimi.XgimiSystemHfr
 import app.orchard.tv.xgimi.XgimiStartupPrompts
@@ -130,9 +131,20 @@ open class MainActivity : ComponentActivity() {
 
     private val vm by viewModels<HomeViewModel>()
     private var highRefreshLaunchBusy = false
+    private var xgimiSyncScheduled = false
 
     private val packageReceiver = object : BroadcastReceiver() {
-        override fun onReceive(context: Context, intent: Intent) = vm.reload()
+        override fun onReceive(context: Context, intent: Intent) {
+            vm.reload()
+            if (intent.action == Intent.ACTION_PACKAGE_REMOVED &&
+                !intent.getBooleanExtra(Intent.EXTRA_REPLACING, false)
+            ) {
+                val packageName = intent.data?.schemeSpecificPart ?: return
+                lifecycleScope.launch {
+                    XgimiRefreshSync.remove(applicationContext, packageName)
+                }
+            }
+        }
     }
 
     private val externalAppsReceiver = object : BroadcastReceiver() {
@@ -1233,6 +1245,12 @@ open class MainActivity : ComponentActivity() {
     private fun resumeWork() {
         vm.resumed = true
         XgimiBlackBox.initialize()
+        if (!xgimiSyncScheduled) {
+            xgimiSyncScheduled = true
+            lifecycleScope.launch {
+                XgimiRefreshSync.reconcile(applicationContext)
+            }
+        }
         // Where a screen-on broadcast was missed: the screen's own state.
         vm.screenOff = getSystemService<PowerManager>()?.isInteractive == false
         CecSwitch.register(this)
@@ -1443,13 +1461,23 @@ open class MainActivity : ComponentActivity() {
         highRefreshLaunchBusy = true
         lifecycleScope.launch {
             try {
-                val result = XgimiBlackBox.launchApp(app.packageName) {
-                    Toast.makeText(
-                        this@MainActivity,
-                        getString(R.string.xgimi_blackbox_adding, app.label),
-                        Toast.LENGTH_SHORT,
-                    ).show()
-                }
+                val result = XgimiBlackBox.launchApp(
+                    packageName = app.packageName,
+                    onInstalling = {
+                        Toast.makeText(
+                            this@MainActivity,
+                            getString(R.string.xgimi_blackbox_adding, app.label),
+                            Toast.LENGTH_SHORT,
+                        ).show()
+                    },
+                    onUpdating = {
+                        Toast.makeText(
+                            this@MainActivity,
+                            getString(R.string.xgimi_blackbox_updating, app.label),
+                            Toast.LENGTH_SHORT,
+                        ).show()
+                    },
+                )
                 when (result) {
                     XgimiBlackBox.LaunchResult.Launched -> Unit
                     is XgimiBlackBox.LaunchResult.NotReady -> Toast.makeText(
@@ -1467,6 +1495,15 @@ open class MainActivity : ComponentActivity() {
                             getString(R.string.xgimi_blackbox_install_failed, app.label)
                         } else {
                             getString(R.string.xgimi_blackbox_install_failed_reason, app.label, result.reason)
+                        },
+                        Toast.LENGTH_LONG,
+                    ).show()
+                    is XgimiBlackBox.LaunchResult.UpdateFailed -> Toast.makeText(
+                        this@MainActivity,
+                        if (result.reason.isNullOrBlank()) {
+                            getString(R.string.xgimi_blackbox_update_failed, app.label)
+                        } else {
+                            getString(R.string.xgimi_blackbox_update_failed_reason, app.label, result.reason)
                         },
                         Toast.LENGTH_LONG,
                     ).show()

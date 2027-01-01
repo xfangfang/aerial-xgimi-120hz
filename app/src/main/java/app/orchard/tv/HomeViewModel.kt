@@ -43,6 +43,7 @@ import app.orchard.tv.ui.theme.Glyph
 import app.orchard.tv.ui.theme.canvasDensity
 import app.orchard.tv.wallpaper.Wallpapers
 import app.orchard.tv.xgimi.XgimiFork
+import app.orchard.tv.xgimi.XgimiRefreshSync
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
 import kotlinx.coroutines.delay
@@ -284,6 +285,7 @@ class HomeViewModel(app: Application) : AndroidViewModel(app) {
     fun reloadIfPackagesChanged() {
         if (!loaded) return
         if (Build.VERSION.SDK_INT >= 26 && context.packageManager.getChangedPackages(packagesSeen) == null) return
+        viewModelScope.launch { XgimiRefreshSync.reconcile(context) }
         reload()
     }
 

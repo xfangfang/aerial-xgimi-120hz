@@ -2,7 +2,9 @@ package app.orchard.tv.xgimi
 
 import android.app.Application
 import android.content.Context
+import android.content.pm.PackageInfo
 import android.util.Log
+import app.orchard.tv.system.DiagLog
 import java.io.File
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -13,6 +15,7 @@ import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeoutOrNull
 import top.niunaijun.blackbox.BlackBoxCore
 import top.niunaijun.blackbox.app.configuration.ClientConfiguration
+import top.niunaijun.blackbox.core.env.BEnvironment
 
 /**
  * Minimal BlackBox host for launching selected apps in Aerial's single default virtual user.
@@ -37,6 +40,7 @@ object XgimiBlackBox {
         data object Launched : LaunchResult
         data class NotReady(val reason: String?) : LaunchResult
         data class InstallFailed(val reason: String?) : LaunchResult
+        data class UpdateFailed(val reason: String?) : LaunchResult
         data object LaunchFailed : LaunchResult
     }
 
@@ -49,10 +53,16 @@ object XgimiBlackBox {
     @Volatile
     private var created = false
 
+    @Volatile
+    private var hostContext: Context? = null
+
     @Synchronized
     fun attach(application: Application, base: Context) {
         if (attached) return
         attached = true
+        // getApplicationContext() can still be null this early in process start; the base context
+        // is already a real host Context and lives for the process.
+        hostContext = base.applicationContext ?: base
         try {
             val core = BlackBoxCore.get()
             core.closeCodeInit()
@@ -98,14 +108,19 @@ object XgimiBlackBox {
     }
 
     /**
-     * Launch [packageName] in the default virtual user. The first call adds the installed app to
-     * BlackBox and verifies that it is really present before asking BlackBox to start it.
+     * Launch [packageName] in the default virtual user.
+     *
+     * The source app is installed into virtual user 0 on first use. On later launches, its
+     * versionCode is compared with the host app's versionCode; BlackBox is asked to install an
+     * update only when they differ (which keeps user data). The comparison is the only extra work
+     * on an up-to-date launch.
      *
      * Deliberately no file-access handling: the core may continue without all-files access.
      */
     suspend fun launchApp(
         packageName: String,
         onInstalling: () -> Unit = {},
+        onUpdating: () -> Unit = {},
     ): LaunchResult {
         val ready = withTimeoutOrNull(READY_TIMEOUT_MS) {
             state.filter { it is State.Ready || it is State.Failed }.first()
@@ -113,26 +128,39 @@ object XgimiBlackBox {
         if (ready !is State.Ready) {
             return LaunchResult.NotReady((ready as? State.Failed)?.message)
         }
+        val context = hostContext ?: return LaunchResult.NotReady("host context unavailable")
         val core = BlackBoxCore.get()
         return try {
-            val alreadyInstalled = withContext(Dispatchers.IO) {
-                isPresentInVirtualUser(core, packageName)
+            val host = withContext(Dispatchers.IO) {
+                runCatching { context.packageManager.getPackageInfo(packageName, 0) }.getOrNull()
             }
-            if (!alreadyInstalled) {
-                onInstalling()
-                val attempt = withContext(Dispatchers.IO) {
-                    runCatching {
-                        core.installPackageAsUser(packageName, DEFAULT_USER_ID)
-                    }
+            if (host == null) {
+                DiagLog.i("sync: source app $packageName is not installed")
+                return LaunchResult.LaunchFailed
+            }
+            val virtual = withContext(Dispatchers.IO) {
+                virtualPackages(core).firstOrNull { it.packageName == packageName }
+            }
+            when (virtualRefreshAction(host.versionCode, virtual?.versionCode)) {
+                VirtualRefreshAction.Install -> {
+                    onInstalling()
+                    val attempt = install(core, packageName)
+                    val installed = attempt.success && installedVersion(core, packageName) != null
+                    if (!installed) return LaunchResult.InstallFailed(attempt.error)
                 }
-                val installed = withContext(Dispatchers.IO) {
-                    isPresentInVirtualUser(core, packageName)
-                }
-                if (!installed) {
-                    return LaunchResult.InstallFailed(
-                        attempt.exceptionOrNull()?.message ?: attempt.getOrNull()?.msg,
+
+                VirtualRefreshAction.Update -> {
+                    onUpdating()
+                    val attempt = install(core, packageName)
+                    val updated = attempt.success &&
+                        installedVersion(core, packageName) == host.versionCode
+                    if (!updated) return LaunchResult.UpdateFailed(attempt.error)
+                    DiagLog.i(
+                        "sync: updated $packageName from version ${virtual?.versionCode} to ${host.versionCode}",
                     )
                 }
+
+                VirtualRefreshAction.None -> Unit
             }
             if (core.launchApk(packageName, DEFAULT_USER_ID)) {
                 LaunchResult.Launched
@@ -145,15 +173,77 @@ object XgimiBlackBox {
         }
     }
 
-    /**
-     * isInstalled() has a host-PackageManager fallback that can claim a source app is present
-     * before the virtual package service is connected. The virtual user's actual list is the
-     * authoritative answer for deciding whether a first install is still needed.
-     */
-    private fun isPresentInVirtualUser(core: BlackBoxCore, packageName: String): Boolean {
-        return core.getInstalledApplications(0, DEFAULT_USER_ID)
-            .orEmpty()
-            .any { it.packageName == packageName }
+    /** Source versions of virtual apps currently installed in the default user. */
+    private fun virtualPackages(core: BlackBoxCore): List<PackageInfo> {
+        return core.getInstalledPackages(0, DEFAULT_USER_ID).orEmpty()
+    }
+
+    private suspend fun installedVersion(core: BlackBoxCore, packageName: String): Int? {
+        return withContext(Dispatchers.IO) {
+            virtualPackages(core).firstOrNull { it.packageName == packageName }?.versionCode
+        }
+    }
+
+    private class InstallAttempt(val success: Boolean, val error: String?)
+
+    private suspend fun install(core: BlackBoxCore, packageName: String): InstallAttempt {
+        return withContext(Dispatchers.IO) {
+            val result = runCatching { core.installPackageAsUser(packageName, DEFAULT_USER_ID) }
+            InstallAttempt(
+                success = result.isSuccess && result.getOrNull()?.success == true,
+                error = result.exceptionOrNull()?.message ?: result.getOrNull()?.msg,
+            )
+        }
+    }
+
+    /** Virtual apps still present in the default user, or null while BlackBox is not ready. */
+    suspend fun virtualPackageNames(): Set<String>? {
+        if (!awaitReady()) return null
+        val core = BlackBoxCore.get()
+        return withContext(Dispatchers.IO) {
+            virtualPackages(core).mapTo(LinkedHashSet()) { it.packageName }
+        }
+    }
+
+    /** Remove a virtual copy, including its user data. */
+    suspend fun removeVirtualApp(packageName: String): Boolean {
+        if (!awaitReady()) return false
+        val core = BlackBoxCore.get()
+        val removed = withContext(Dispatchers.IO) {
+            val present = virtualPackages(core).any { it.packageName == packageName }
+            if (present) {
+                runCatching { core.uninstallPackageAsUser(packageName, DEFAULT_USER_ID) }
+            }
+            // The current Bcore uninstall can leave data/user/0/<pkg> behind, which a later
+            // install would silently reuse. Remove the virtual data explicitly.
+            deleteVirtualData(packageName)
+            virtualPackages(core).none { it.packageName == packageName }
+        }
+        DiagLog.i("sync: ${if (removed) "removed" else "could not remove"} virtual app $packageName")
+        return removed
+    }
+
+    private fun deleteVirtualData(packageName: String) {
+        if (packageName == hostContext?.packageName) return
+        val dirs = listOfNotNull(
+            runCatching { BEnvironment.getDataDir(packageName, DEFAULT_USER_ID) }.getOrNull(),
+            runCatching { BEnvironment.getDeDataDir(packageName, DEFAULT_USER_ID) }.getOrNull(),
+            runCatching { BEnvironment.getExternalDataDir(packageName, DEFAULT_USER_ID) }.getOrNull(),
+            runCatching { BEnvironment.getExternalObbDir(packageName, DEFAULT_USER_ID) }.getOrNull(),
+            runCatching { BEnvironment.getAppDir(packageName) }.getOrNull(),
+        )
+        for (dir in dirs) {
+            if (!dir.exists()) continue
+            val deleted = runCatching { dir.deleteRecursively() }.getOrDefault(false)
+            if (!deleted) Log.w(TAG, "Could not delete virtual data ${dir.absolutePath}")
+        }
+    }
+
+    private suspend fun awaitReady(): Boolean {
+        val ready = withTimeoutOrNull(READY_TIMEOUT_MS) {
+            state.filter { it is State.Ready || it is State.Failed }.first()
+        }
+        return ready is State.Ready
     }
 
     private class XgimiClientConfiguration(
@@ -176,4 +266,13 @@ object XgimiBlackBox {
     }
 
     private const val READY_TIMEOUT_MS = 15_000L
+}
+
+internal enum class VirtualRefreshAction { Install, Update, None }
+
+/** What the virtual copy needs when the host app is at [sourceVersion]. */
+internal fun virtualRefreshAction(sourceVersion: Int, virtualVersion: Int?): VirtualRefreshAction = when {
+    virtualVersion == null -> VirtualRefreshAction.Install
+    virtualVersion != sourceVersion -> VirtualRefreshAction.Update
+    else -> VirtualRefreshAction.None
 }

@@ -1135,7 +1135,7 @@ class HomeGuardService : AccessibilityService() {
         if (XgimiFork.HOME_GUARD_DISABLED) {
             // The fork never enables Home Guard; if an older binding survives an update, step out
             // instead of taking over Home from the projector's own default launcher.
-            disableSelf()
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) disableSelf()
             stopSelf()
             return
         }

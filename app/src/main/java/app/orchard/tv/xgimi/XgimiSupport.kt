@@ -32,7 +32,9 @@ object XgimiSupport {
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
                 display.supportedModes.forEach { mode ->
                     add(mode.refreshRate)
-                    addAll(mode.alternativeRefreshRates.toList())
+                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+                        addAll(mode.alternativeRefreshRates.toList())
+                    }
                 }
             } else {
                 add(display.refreshRate)
@@ -57,4 +59,3 @@ object XgimiSupport {
 
     private const val MIN_120HZ_RATE = 119.5f
 }
-

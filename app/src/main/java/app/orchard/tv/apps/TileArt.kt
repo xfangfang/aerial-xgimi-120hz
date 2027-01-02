@@ -322,7 +322,8 @@ object TileArtFactory {
     /**
      * Null when the foreground ignores the adaptive safe zone (a legacy icon wrapped as adaptive),
      * or when the background has shapes of its own (a disc the logo sits in, Google's Clock):
-     * the layers only line up drawn together, so those go on as a whole icon.
+     * the layers only line up drawn together, so those go on as a whole icon. A plain gradient is
+     * the app's own background, not a shape, and keeps its layers; see [isGradient].
      */
     @RequiresApi(26)
     private fun adaptive(icon: AdaptiveIconDrawable): TileArt? {
@@ -331,10 +332,13 @@ object TileArtFactory {
         if (max(logo.width(), logo.height()) > 0.7f) return null
         val bg = icon.background
         val bgPx = bg?.let { raster(it, 32) }
-        if (bgPx != null && !isFlat(bgPx)) return null
+        val flat = bgPx == null || isFlat(bgPx)
+        if (bgPx != null && !flat && !isGradient(bgPx, 32)) return null
         val (fore, at) = placeLogo(icon.foreground, ::visible) ?: return null
         val color = bgPx?.get(bgPx.size / 2)?.takeIf { it ushr 24 > 200 } ?: GRAPHITE_BOTTOM
-        if (unified && !multiColor(fore, at, color)) return unify(fore, at, color, color)
+        // A gradient background is the app's own art, with its own colors and translucent details
+        // (wiliwili's gamepad outline). Only a flat plate is replaced by Aerial's one look.
+        if (unified && flat && !multiColor(fore, at, color)) return unify(fore, at, color, color)
         val back = layer {
             drawColor(GRAPHITE_BOTTOM)
             bg?.let {
@@ -754,6 +758,34 @@ object TileArtFactory {
     private fun isFlat(px: IntArray): Boolean {
         val first = px[px.size / 2]
         return px.count { distance(it, first) > 24 || kotlin.math.abs((it ushr 24) - (first ushr 24)) > 24 } < px.size / 20
+    }
+
+    /**
+     * True for an n×n sample that is a plain linear gradient up or down, or left to right:
+     * every row (or column) is one color, and each row changes only a little from the one before
+     * it. A disc, a picture or a sharp stripe has edges and fails. Used on the adaptive icon's
+     * background layer, so that a gradient keeps its own layer instead of being taken for a
+     * plate with a logo on it.
+     */
+    internal fun isGradient(px: IntArray, n: Int): Boolean {
+        fun near(a: Int, b: Int, limit: Int): Boolean =
+            distance(a, b) <= limit && kotlin.math.abs((a ushr 24) - (b ushr 24)) <= limit
+
+        fun along(rows: Boolean): Boolean {
+            var previous = -1
+            for (a in 0 until n) {
+                val first = if (rows) px[a * n] else px[a]
+                if (previous != -1 && !near(previous, first, 48)) return false
+                for (b in 1 until n) {
+                    val c = if (rows) px[a * n + b] else px[b * n + a]
+                    if (!near(first, c, 24)) return false
+                }
+                previous = first
+            }
+            return true
+        }
+
+        return along(rows = true) || along(rows = false)
     }
 
     /**
